@@ -5,11 +5,12 @@ Production-grade public exercise catalog API for fitness app developers.
 The catalog is complete and the API is **live in production** at
 `https://api.harshitbishnoi.dev`, with full documentation at
 [docs.harshitbishnoi.dev](https://docs.harshitbishnoi.dev). It serves a curated
-catalog of **224 exercises** across all eight movement patterns, each with
-human-reviewed relationships (variations, progressions, regressions) that power a
-graph-intelligence layer — equipment-aware substitutes, workout coverage analysis,
+catalog of **409 exercises** (catalog v15) across all eight movement patterns, each
+with human-reviewed relationships (variations, progressions, regressions) that power
+a graph-intelligence layer — equipment-aware substitutes, workout coverage analysis,
 and progression pathfinding. A typed JavaScript/TypeScript client ships in
-[`sdk/`](sdk/).
+[`sdk/`](sdk/), and a developer dashboard for keys and usage lives in
+[`dashboard/`](dashboard/).
 
 Version 1 focuses on a public exercise catalog that client apps can sync and cache locally. Private user-created exercises, food data, workout generation, and a full custom admin panel are future expansions.
 
@@ -22,6 +23,7 @@ Version 1 focuses on a public exercise catalog that client apps can sync and cac
 - Vitest
 - Supertest
 - OpenAPI
+- Vue 3 + Vite (developer dashboard) and VitePress (documentation site)
 
 ## Getting Started
 
@@ -104,6 +106,20 @@ Search exercises by name, alias, or exact tag:
 curl "http://localhost:3000/exercises/search?q=press&limit=10" \
   -H "x-api-key: $EXERCISEDB_API_KEY"
 ```
+
+Search exercise names with no API key (this is what powers the live search box on
+the landing page):
+
+```bash
+curl "http://localhost:3000/public/search?q=split+squat"
+```
+
+It returns at most six `{ slug, name, category, difficulty }` rows, never premium or
+inactive exercises, with no paging, so it cannot be used to copy the catalog. `q`
+must be 2–60 characters. It is rate limited per client (60 a minute, 600 a minute
+across everyone) and answers `429 RATE_LIMIT_EXCEEDED` with `Retry-After` beyond
+that. Set `TRUST_PROXY_HOPS` when the API sits behind a reverse proxy, or every
+visitor shares the proxy's address and one limit.
 
 Fetch multiple exercise records:
 
@@ -237,8 +253,8 @@ JSON file:
 
 ```json
 {
-  "catalogVersion": 7,
-  "exportedAt": "2026-10-17T12:00:00.000Z",
+  "catalogVersion": 15,
+  "exportedAt": "2026-11-12T12:00:00.000Z",
   "latestChangeAt": "2026-10-17T11:58:02.114Z",
   "muscles": [], "equipment": [], "categories": [], "exerciseFlags": [], "jointRegions": [],
   "enums": {},
@@ -437,6 +453,10 @@ Set `DASHBOARD_ORIGINS` to the origins allowed to send that cookie. Only `/auth`
 `/me`, and `/billing` are restricted to them; the public catalog stays open to
 every origin.
 
+The dashboard uses hash URLs (`https://app.harshitbishnoi.dev/#/register`), so it
+needs no rewrite rule on a static host. Link to the `#/` form, never to a bare
+`/register`.
+
 ## Scripts
 
 - `npm run dev` - start the API with nodemon
@@ -445,10 +465,13 @@ every origin.
 - `npm run seed:reference` - upsert reference fixtures into Supabase
 - `npm run seed:sample` - upsert reference fixtures and sample exercises into Supabase
 - `npm run export:catalog` - write the bundled starting catalog for mobile apps (see above)
+- `npm run fixtures:format` - normalise the exercise fixture files
 - `npm test` - run the test suite
 - `npm run lint` - run ESLint
 - `npm run format` - format files with Prettier
 - `npm run format:check` - check formatting
+- `npm run postman:generate` - regenerate the Postman collection from `docs/openapi.yaml`
+- `npm run sdk:test`, `sdk:typecheck`, `sdk:build` - test, type-check and build the SDK
 
 ## Seed And Import Fixtures
 
@@ -473,59 +496,37 @@ Never expose `SUPABASE_SERVICE_ROLE_KEY` in a public client.
 ## Project Structure
 
 ```text
+server.js               entry point (graceful shutdown)
 src/
-  app.js
-  config/
-    env.js
-    supabaseEnv.js
-  constants/
-    rateLimits.js
-    service.js
-  import/
-    catalogFixtureFiles.js
-    catalogImportPlans.js
-    catalogSeeder.js
-  middleware/
-    apiKeyAuth.js
-    errorHandler.js
-    notFound.js
-  repositories/
-    authRepository.js
-    exerciseMappers.js
-    exerciseQueries.js
-    exerciseRepository.js
-    referenceRepository.js
-    syncRepository.js
-  routes/
-    auth.js
-    exercises.js
-    health.js
-    references.js
-    sync.js
-  security/
-    apiKeys.js
-    passwords.js
-  services/
-    authService.js
-    exerciseService.js
-    referenceService.js
-    syncService.js
-  supabase/
-    restClient.js
-  validation/
-    catalogFixtures.js
+  app.js                Express app, middleware order, route mounting
+  billing/              Lemon Squeezy provider
+  config/               env, Supabase and billing configuration
+  constants/            rate limits, sessions, catalog enums, public search caps
+  errors/               AppError and RFC 9457 problem details
+  import/               fixture loading, import plans, catalog seeder
+  logging/              Pino logger and request context
+  middleware/           api key + session auth, errors, response cache,
+                        request logging, public search limiter
+  repositories/         PostgREST queries and row mappers
+  routes/               auth, exercises, references, sync, analysis, billing,
+                        webhooks, health, publicSearch
+  security/             api key, password and session hashing, premium access
+  services/             business logic, graph analysis, pathfinding, export
+  supabase/             hand-rolled PostgREST client
+  utils/                ids and slug normalisation
+  validation/           fixture and catalog export validators
 data/
-  reference/
-  exercises/
-scripts/
-  validate-fixtures.js
-  seed-reference-data.js
-  import-sample-exercises.js
-tests/
-  env.test.js
-  health.test.js
-docs/
-  openapi.yaml
+  reference/            muscles, equipment, categories, flags, joint regions
+  exercises/            the private catalog fixtures (git-excluded)
+scripts/                validate, format, seed, export, generate-postman
+supabase/migrations/    001-018, raw SQL
+tests/                  Vitest suites (42 files, 288 tests)
+docs/                   openapi.yaml, conventions, schema, deployment
+sdk/                    @exercisedb/sdk
+dashboard/              Vue developer dashboard (static site)
+website/                VitePress docs site and landing page (static site)
+examples/               clients in JS, Python, Swift, Dart and Kotlin
+postman/                generated Postman collection
 ```
 
 ## Current Status
@@ -536,12 +537,15 @@ endpoints, incremental sync (metadata, tombstones, cursor pagination), API-key a
 with per-key daily quotas and usage tracking, premium tier gating, and
 provider-neutral billing (Lemon Squeezy).
 
-The **catalog is complete** — 224 exercises across all eight movement patterns, each
-with human-reviewed, fully reciprocal relationships. On top of it sits a **V2
-graph-intelligence layer** (all additive, no breaking changes): equipment-aware
-substitutes, stateless workout coverage analysis, and progression pathfinding.
+The **catalog holds 409 exercises** (catalog v15) across all eight movement patterns,
+each with human-reviewed, fully reciprocal relationships, a progression rule and a
+per-joint stress rating. On top of it sits a **V2 graph-intelligence layer** (all
+additive, no breaking changes): equipment-aware substitutes, stateless workout
+coverage analysis, and progression pathfinding.
 
-Also shipped: a typed JavaScript/TypeScript SDK ([`sdk/`](sdk/)), a VitePress
-documentation site with concept and task guides, conditional-request (ETag) caching
-on catalog reads, and a security + load-test pass (no injection/BOLA; correct
-concurrency handling under load).
+Also shipped: a typed JavaScript/TypeScript SDK ([`sdk/`](sdk/)); a VitePress
+documentation site and landing page with a live name search backed by the keyless
+`GET /public/search`; a Vue developer dashboard ([`dashboard/`](dashboard/)) for
+account, keys, usage and plan, signed in by session cookie; conditional-request
+(ETag) caching on catalog reads; and a security + load-test pass (no injection/BOLA;
+correct concurrency handling under load). 288 tests pass and lint is clean.

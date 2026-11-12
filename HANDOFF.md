@@ -4,7 +4,9 @@ ExerciseDB API is a production-grade public exercise catalog API for fitness app
 
 ## Current State
 
-Phase 0 is complete. Phase 1 migrations `001`–`014` are recorded here as applied to the hosted Supabase project at `https://yfdxihexqcsccoxhgxgm.supabase.co`. Phase 2 seed/import pipeline is implemented, reconciles link tables, and has been run against hosted Supabase. Migrations `015` and `016` (media uniqueness; `tracking_type`, optional equipment, search keys) exist in `supabase/migrations/`; their applied status is not recorded in this file. The catalog now holds **221 exercises across all 8 movement patterns** (per `README.md`; the fixtures are git-excluded, so this cannot be re-counted from a clone) and 37 equipment types in `data/reference/equipment.json` (catalog build complete through Phase 3's three bounded themes; only the open-ended "long tail" remains, by design), with the relationship graph verified to match the fixtures exactly and fully reciprocal. Phase 3 public catalog read endpoints are implemented. Phase 4 sync endpoints are implemented. Phase 5 authentication, API keys, tier limits, usage tracking, rate limit headers, and premium gating are implemented.
+Phase 0 is complete. Migrations `001`–`018` are in `supabase/migrations/` and the hosted Supabase project (`https://yfdxihexqcsccoxhgxgm.supabase.co`) is at catalog **v15**. The catalog holds **409 exercises, all active, across all 8 movement patterns** (verified against hosted Supabase on 2026-11-12: push 102, pull 102, squat 61, hinge 52, core 49, gait 23, rotation 14, carry 6; the fixtures are git-excluded, so re-count from the database, not a clone), with the relationship graph fully reciprocal. Every record carries `trackingType`, `optionalEquipment`, `progressionRule`, `jointStress` and `gentlerSwaps`. Phase 3 public catalog read endpoints, Phase 4 sync, and Phase 5 authentication, API keys, tier limits (free 1,000, basic 10,000, pro 100,000, enterprise 1,000,000 requests a day), usage tracking, rate limit headers and premium gating are implemented.
+
+The website, docs and dashboard were redesigned as "search on paper" (shared tokens in `website/.vitepress/theme/design-system.css`). The landing page has a live name search backed by the keyless, capped `GET /public/search` (`src/routes/publicSearch.js`, limiter in `src/middleware/publicSearchLimiter.js`; **`TRUST_PROXY_HOPS=1` must be set on Render** or every visitor shares one per-client limit). The dashboard uses hash URLs (`/#/register`) so it needs no static-host rewrite, keeps its last keys and usage data when switching tabs, and both sites share a `favicon.svg`.
 
 **V2 (graph intelligence) is complete** — three additive read/compute endpoints over the curated graph, none breaking v1: `GET /exercises/{id}/substitutes` (equipment-aware variation filtering), `POST /analyze/coverage` (stateless muscle/pattern coverage of a set), and `GET /exercises/{id}/path?to={id}` (shortest progression chain, BFS). A progression-density curation batch (catalogVersion 6) lifted exercises reachable in a ladder from 71 → 94 to make pathfinding honest, and folded in an equipment-data fix (a generic `machine` slug replacing 11 mistagged `leg-press-machine` records). A whole-API non-UUID-id 500 was fixed at the repository boundary. Deferred to a possible V2.2 (no action pending): computed substitute fallback for exercises with no curated variations; prescriptive coverage recommendations.
 
@@ -12,11 +14,27 @@ Error responses now follow RFC 9457 (`application/problem+json`) across every er
 
 Phase 6 provider-neutral billing is implemented with Lemon Squeezy as the first provider: checkout creation, signature-verified webhook ingestion, idempotent delivery handling, tier upgrades on subscription activation, and immediate downgrade to `free` on cancellation, expiry, pause, or payment failure.
 
-Lint is clean. `vitest run` has 257 tests in 39 files; 251 pass and 6 fail on a fresh clone because they read the git-excluded `data/exercises/` fixtures (`catalogFixtures`, `clientNameResolution` and `round2Catalog` tests). `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
+Lint is clean. `vitest run` has 288 tests in 42 files and all pass. `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
 
 Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and verified: six billing columns on `api_users`, both new enums, and `billing_webhook_events` with RLS enabled and a service-role policy. The security advisor reports no new findings.
 
 ## Last Action
+
+Brought the stale docs up to date after the redesign and the public search work.
+`README.md`: 409 exercises at catalog v15 (was 224), the `/public/search` section,
+`TRUST_PROXY_HOPS`, dashboard hash URLs, a project structure that matches `src/`, the
+full scripts list and a rewritten Current Status. `docs/conventions.md`: the
+per-IP window exception for `/public/search`. `website/getting-started.md` and
+`website/overview.md`: the keyless endpoint and the paid tier limits.
+`dashboard/README.md`: hash URLs, the view cache and the page list. Postman
+regenerated (32 requests, five public endpoints). Local-only `docs/catalog-plan.md`
+current state and progress table updated. Verified: 288 tests pass.
+
+Not done: set `TRUST_PROXY_HOPS=1` on Render; real prices replace the `[PRICE]`
+placeholders on the landing page and dashboard; the Catalog v15 handoff to the app
+chat in `docs/EXERCISES-API-SYNC.md`.
+
+Earlier (repo audit):
 
 Removed dead code found in a repo audit: `authService.canAccessPremium` (the routes use
 `security/premiumAccess.js`), `getRequestContext`, `sessionService.revokeAllSessions`

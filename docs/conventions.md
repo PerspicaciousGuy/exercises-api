@@ -43,6 +43,17 @@ and redundant.
 defence in front of the unauthenticated `/auth/*` endpoints. That would
 complement the per-key quotas rather than replace them.
 
+**One exception: `GET /public/search`.** It is the only catalog route with no API
+key (it feeds the landing page's live search), so it has no key to meter. It gets
+a small in-memory fixed-window limiter instead
+(`src/middleware/publicSearchLimiter.js`): 60 requests a minute per client and
+600 a minute across all clients, answering `429 RATE_LIMIT_EXCEEDED` with
+`Retry-After`. The route is also capped to six name-only rows and never pages, so
+it cannot be used to copy the catalog. The per-client figure only means something
+when `TRUST_PROXY_HOPS` matches the proxies in front of the app (`1` on Render);
+at `0` every visitor shares the proxy's address. The state is per process, which
+is accepted: this is an abuse brake, not a billing quota.
+
 ### Success responses use a `{ success, data }` envelope
 
 `backend/api/rest-api-rules.md` says not to wrap single resources in a generic

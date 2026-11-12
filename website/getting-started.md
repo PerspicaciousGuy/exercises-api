@@ -85,7 +85,10 @@ record — instructions, coaching cues, contraindications, mechanics, and
 programming data.
 
 Every catalog, sync, account, and billing endpoint requires a key. The only
-exceptions are `GET /health`, `POST /auth/register`, and `POST /auth/login`.
+exceptions are `GET /health`, `POST /auth/register`, `POST /auth/login`, and
+`GET /public/search`, a keyless name search that returns at most six
+`{ slug, name, category, difficulty }` rows and is rate limited per client. It is
+meant for search boxes, not for reading the catalog; use your key for that.
 
 ## 3. Understand your quota
 

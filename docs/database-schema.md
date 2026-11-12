@@ -1,6 +1,6 @@
 # Database Schema Review
 
-This document summarizes the Supabase/PostgreSQL migrations in `supabase/migrations/`. Migrations `001` through `014` are recorded in `HANDOFF.md` as applied to the hosted Supabase project; the applied status of `015` and `016` is not recorded there, so verify it before relying on them.
+This document summarizes the Supabase/PostgreSQL migrations in `supabase/migrations/`. Migrations `001` through `018` are all applied to the hosted Supabase project (confirmed against its migration list on 2026-11-12).
 
 ## Migration Files
 
@@ -54,8 +54,8 @@ Before applying to Supabase:
 
 Hosted Supabase application status:
 
-- Migrations `001` through `014` have been applied to `https://yfdxihexqcsccoxhgxgm.supabase.co` (`012`, `013` and `014` are confirmed in `HANDOFF.md`).
-- The migrations define 23 public tables, all with RLS enabled. The 20 tables from `001`-`011` were verified on the hosted project; `billing_webhook_events` and `api_sessions` were verified when `012` and `013` were applied, and `exercise_optional_equipment` (migration `016`) is not recorded as verified.
+- Migrations `001` through `018` have been applied to `https://yfdxihexqcsccoxhgxgm.supabase.co`; the hosted migration list matches the files here.
+- The migrations define 23 public tables, all with RLS enabled, and the hosted project has exactly 23.
 - The remaining security advisor warning is `citext` installed in `public`; moving it needs a separate migration decision because `api_users.email` currently uses that type.
 
 ## Hosted Supabase Test Flow

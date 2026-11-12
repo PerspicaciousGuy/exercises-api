@@ -1,6 +1,6 @@
 # Postman collection
 
-`exercisedb-api.postman_collection.json` — 28 requests across every endpoint,
+`exercisedb-api.postman_collection.json` — 32 requests across every endpoint,
 grouped by tag.
 
 ## Import and use
@@ -10,8 +10,8 @@ grouped by tag.
 3. Set `baseUrl` if you are not running the API on `http://localhost:3000`.
 
 Authentication is configured once on the collection, so every request inherits
-the `x-api-key` header. The four public endpoints (`/health`, `/auth/register`,
-`/auth/login`, `/auth/logout`) override it with no auth.
+the `x-api-key` header. The five public endpoints (`/health`, `/public/search`,
+`/auth/register`, `/auth/login`, `/auth/logout`) override it with no auth.
 
 ## It is generated, not hand-written
 

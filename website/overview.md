@@ -184,7 +184,8 @@ A tombstone is the only signal that a record disappeared. If you ignore
 
 ## Tiers gate quota, not content
 
-Every account starts on `free`, which allows 1,000 requests per day.
+Every account starts on `free`, which allows 1,000 requests per day. The paid
+tiers allow 10,000 (`basic`), 100,000 (`pro`) and 1,000,000 (`enterprise`).
 
 Every tier sees the **same catalog and the same endpoints**. Paid tiers raise the
 daily quota and change nothing else — there is no content held back from the free
