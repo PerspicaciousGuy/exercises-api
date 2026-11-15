@@ -107,6 +107,71 @@ describe('catalog import plans', () => {
     ]);
   });
 
+  it('writes sort_order for progressions and regressions, never for variations', () => {
+    const exercise = (slug, links = {}) => ({
+      name: slug,
+      slug,
+      status: 'active',
+      description: 'd',
+      instructions: [],
+      tips: [],
+      contraindications: [],
+      categorySlug: 'strength',
+      difficulty: 'beginner',
+      movementPattern: 'pull',
+      mechanics: 'compound',
+      jointRegionSlugs: [],
+      flagSlugs: [],
+      programming: {},
+      trackingType: 'reps',
+      tags: [],
+      isPremium: false,
+      catalogVersion: 16,
+      aliases: [],
+      primaryMuscleSlugs: [],
+      secondaryMuscleSlugs: [],
+      stabilizerMuscleSlugs: [],
+      equipmentSlugs: [],
+      optionalEquipmentSlugs: [],
+      variationSlugs: [],
+      progressionSlugs: [],
+      regressionSlugs: [],
+      media: [],
+      ...links
+    });
+    const plan = buildExerciseImportPlan({
+      exercises: [
+        exercise('pull-up', {
+          variationSlugs: ['chin-up'],
+          progressionSlugs: ['weighted-pull-up', 'clapping-pull-up'],
+          regressionSlugs: ['chin-up']
+        })
+      ],
+      lookups: {
+        categoryIdsBySlug: new Map([['strength', 1]]),
+        muscleIdsBySlug: new Map(),
+        equipmentIdsBySlug: new Map(),
+        exerciseIdsBySlug: new Map([
+          ['pull-up', 'e1'],
+          ['chin-up', 'e2'],
+          ['weighted-pull-up', 'e3'],
+          ['clapping-pull-up', 'e4']
+        ])
+      }
+    });
+
+    expect(plan.progressions).toEqual([
+      { exercise_id: 'e1', progression_id: 'e3', sort_order: 0 },
+      { exercise_id: 'e1', progression_id: 'e4', sort_order: 1 }
+    ]);
+    expect(plan.regressions).toEqual([
+      { exercise_id: 'e1', regression_id: 'e2', sort_order: 0 }
+    ]);
+    expect(plan.variations).toEqual([
+      { exercise_id: 'e1', variation_id: 'e2' }
+    ]);
+  });
+
   it('hashes a record independently of key order and sensitive to any link', () => {
     const exercise = {
       slug: 'push-up',

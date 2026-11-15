@@ -30,6 +30,46 @@ describe('mapExerciseDetail', () => {
     }
   });
 
+  it('selects sort_order on progressions and regressions only', () => {
+    expect(DETAIL_COLUMNS).toContain(
+      'progressions:exercise_progressions!exercise_progressions_exercise_id_fkey(sort_order,exercises!exercise_progressions_progression_id_fkey(id,slug,status))'
+    );
+    expect(DETAIL_COLUMNS).toContain(
+      'regressions:exercise_regressions!exercise_regressions_exercise_id_fkey(sort_order,exercises!exercise_regressions_regression_id_fkey(id,slug,status))'
+    );
+  });
+
+  it('puts progressions and regressions in curated order, unordered links last by slug', () => {
+    const link = (slug, sortOrder, status = 'active') => ({
+      sort_order: sortOrder,
+      exercises: { id: slug, slug, status }
+    });
+    const exercise = mapExerciseDetail({
+      ...baseRow,
+      progressions: [
+        link('clapping-pull-up', 2),
+        link('weighted-pull-up', 0),
+        link('l-sit-pull-up', 1),
+        link('archived-pull-up', 0, 'deprecated'),
+        link('b-unordered', null),
+        link('a-unordered', undefined)
+      ],
+      regressions: [link('zz-last', 1), link('aa-first', 0)]
+    });
+
+    expect(exercise.progressions.map((item) => item.slug)).toEqual([
+      'weighted-pull-up',
+      'l-sit-pull-up',
+      'clapping-pull-up',
+      'a-unordered',
+      'b-unordered'
+    ]);
+    expect(exercise.regressions.map((item) => item.slug)).toEqual([
+      'aa-first',
+      'zz-last'
+    ]);
+  });
+
   it('maps the full record with stable ordering', () => {
     const exercise = mapExerciseDetail({
       ...baseRow,

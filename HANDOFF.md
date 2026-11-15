@@ -4,7 +4,7 @@ ExerciseDB API is a production-grade public exercise catalog API for fitness app
 
 ## Current State
 
-Phase 0 is complete. Migrations `001`–`018` are in `supabase/migrations/` and the hosted Supabase project (`https://yfdxihexqcsccoxhgxgm.supabase.co`) is at catalog **v15**. The catalog holds **409 exercises, all active, across all 8 movement patterns** (verified against hosted Supabase on 2026-11-12: push 102, pull 102, squat 61, hinge 52, core 49, gait 23, rotation 14, carry 6; the fixtures are git-excluded, so re-count from the database, not a clone), with the relationship graph fully reciprocal. Every record carries `trackingType`, `optionalEquipment`, `progressionRule`, `jointStress` and `gentlerSwaps`. Phase 3 public catalog read endpoints, Phase 4 sync, and Phase 5 authentication, API keys, tier limits (free 1,000, basic 10,000, pro 100,000, enterprise 1,000,000 requests a day), usage tracking, rate limit headers and premium gating are implemented.
+Phase 0 is complete. Migrations `001`–`019` are in `supabase/migrations/` and the hosted Supabase project (`https://yfdxihexqcsccoxhgxgm.supabase.co`) is at catalog **v17**. The catalog holds **409 exercises, all active, across all 8 movement patterns** (verified against hosted Supabase on 2026-11-12: push 102, pull 102, squat 61, hinge 52, core 49, gait 23, rotation 14, carry 6; the fixtures are git-excluded, so re-count from the database, not a clone), with the relationship graph fully reciprocal. Every record carries `trackingType`, `optionalEquipment`, `progressionRule`, `jointStress` and `gentlerSwaps`. Phase 3 public catalog read endpoints, Phase 4 sync, and Phase 5 authentication, API keys, tier limits (free 1,000, basic 10,000, pro 100,000, enterprise 1,000,000 requests a day), usage tracking, rate limit headers and premium gating are implemented.
 
 The website, docs and dashboard were redesigned as "search on paper" (shared tokens in `website/.vitepress/theme/design-system.css`). The landing page has a live name search backed by the keyless, capped `GET /public/search` (`src/routes/publicSearch.js`, limiter in `src/middleware/publicSearchLimiter.js`; **`TRUST_PROXY_HOPS=1` must be set on Render** or every visitor shares one per-client limit). The dashboard uses hash URLs (`/#/register`) so it needs no static-host rewrite, keeps its last keys and usage data when switching tabs, and both sites share a `favicon.svg`.
 
@@ -14,11 +14,31 @@ Error responses now follow RFC 9457 (`application/problem+json`) across every er
 
 Phase 6 provider-neutral billing is implemented with Lemon Squeezy as the first provider: checkout creation, signature-verified webhook ingestion, idempotent delivery handling, tier upgrades on subscription activation, and immediate downgrade to `free` on cancellation, expiry, pause, or payment failure.
 
-Lint is clean. `vitest run` has 288 tests in 42 files and all pass. `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
+Lint is clean. `vitest run` has 292 tests in 42 files and all pass. `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
 
 Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and verified: six billing columns on `api_users`, both new enums, and `billing_webhook_events` with RLS enabled and a service-role policy. The security advisor reports no new findings.
 
 ## Last Action
+
+**Catalog v17: progression and regression order (app request 7).** The Frevo coach
+suggests the first link as the next step, but links were sorted A-Z, so adding
+links in v12-v15 changed some first links (Pull-up started with Clapping Pull-up).
+Migration `019_relation_sort_order.sql` (applied to hosted Supabase) adds a nullable
+`sort_order` to the three link tables. The seeder writes the fixture array order for
+progressions and regressions (`catalogImportPlans.js`), and the mapper, the sync/detail
+embeds and `GET /exercises/{id}/progressions|regressions` return it, curated first then
+slug (`exerciseMappers.js`, `exerciseQueries.js`); variations stay A-Z. The order of the
+39 multi-link records was set by the "smallest step, same equipment" default with seven
+documented exceptions, 13 first links changed, posted in `docs/EXERCISES-API-SYNC.md`
+(sync repo `28097cb`) before seeding. v16 was seeded and exported with only link order
+changed; the app then asked for Plank to start with Hollow Hold, which is a new link, so
+v17 added it (Plank progression, reciprocal Hollow Hold regression). v17 is the file to
+bundle (`exports/exercise-catalog.json`, `exportedAt` 2026-11-15T13:41:18.889Z; v15 and v16
+are kept beside it). 292 tests pass. The owner hands the file
+over. Not yet pushed: this repo's code and docs, so the live API still answers the
+relation endpoints A-Z until it deploys.
+
+Earlier:
 
 Brought the stale docs up to date after the redesign and the public search work.
 `README.md`: 409 exercises at catalog v15 (was 224), the `/public/search` section,

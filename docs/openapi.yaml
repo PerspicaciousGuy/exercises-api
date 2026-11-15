@@ -558,7 +558,9 @@ paths:
   /exercises/{id}/progressions:
     get:
       summary: Get exercise progressions
-      description: Harder movements that build on this one.
+      description: >
+        Harder movements that build on this one, **the suggested next step
+        first**: the smallest step up, preferring the same equipment.
       operationId: getExerciseProgressions
       tags: [Exercises]
       parameters:
@@ -582,7 +584,9 @@ paths:
   /exercises/{id}/regressions:
     get:
       summary: Get exercise regressions
-      description: Easier movements that lead up to this one.
+      description: >
+        Easier movements that lead up to this one, **the suggested next step
+        down first**: the smallest step down, preferring the same equipment.
       operationId: getExerciseRegressions
       tags: [Exercises]
       parameters:
@@ -1349,11 +1353,15 @@ components:
             progressions:
               type: array
               items: { $ref: '#/components/schemas/ExerciseRef' }
-              description: Active progressions, sorted by slug.
+              description: >
+                Active progressions in curated order, the suggested next step
+                first (smallest step up, preferring the same equipment).
             regressions:
               type: array
               items: { $ref: '#/components/schemas/ExerciseRef' }
-              description: Active regressions, sorted by slug.
+              description: >
+                Active regressions in curated order, the suggested next step
+                down first (smallest step down, preferring the same equipment).
             media:
               type: array
               items: { $ref: '#/components/schemas/ExerciseMedia' }

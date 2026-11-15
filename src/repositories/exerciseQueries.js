@@ -5,18 +5,23 @@ import {
   mapExerciseDetail
 } from './exerciseMappers.js';
 
+// `ordered` relations carry a curated `sort_order` (first = suggested next
+// step); variations are an unordered set and are returned A-Z by name.
 const RELATION_CONFIG = {
   variations: {
     table: 'exercise_variations',
-    idColumn: 'variation_id'
+    idColumn: 'variation_id',
+    ordered: false
   },
   progressions: {
     table: 'exercise_progressions',
-    idColumn: 'progression_id'
+    idColumn: 'progression_id',
+    ordered: true
   },
   regressions: {
     table: 'exercise_regressions',
-    idColumn: 'regression_id'
+    idColumn: 'regression_id',
+    ordered: true
   }
 };
 
@@ -176,16 +181,43 @@ export async function selectExerciseDetailRowsByIds(client, ids) {
 export async function selectExerciseSummaryRowsByRelation(client, input) {
   const relation = RELATION_CONFIG[input.relationType];
   const rows = await client.select(relation.table, {
-    columns: relation.idColumn,
+    columns: relation.ordered
+      ? `${relation.idColumn},sort_order`
+      : relation.idColumn,
     filters: {
       exercise_id: `eq.${input.exerciseId}`
     }
   });
-
-  return selectExerciseSummaryRowsByIds(
+  const summaries = await selectExerciseSummaryRowsByIds(
     client,
     rows.map((row) => row[relation.idColumn])
   );
+
+  if (!relation.ordered) {
+    return summaries;
+  }
+
+  // The summary query returns A-Z by name; put the curated order back. Links
+  // with no sort_order go last, still A-Z. Links to inactive exercises are
+  // filtered out by that query, so they drop here.
+  const sortOrderById = new Map(
+    rows.map((row) => [row[relation.idColumn], row.sort_order])
+  );
+
+  return summaries
+    .map((summary, index) => ({ summary, index }))
+    .sort(
+      (a, b) =>
+        compareSortOrder(
+          sortOrderById.get(a.summary.id),
+          sortOrderById.get(b.summary.id)
+        ) || a.index - b.index
+    )
+    .map(({ summary }) => summary);
+}
+
+function compareSortOrder(a, b) {
+  return (a ?? Number.MAX_SAFE_INTEGER) - (b ?? Number.MAX_SAFE_INTEGER);
 }
 
 const MUSCLE_ROLE_TABLES = {

@@ -27,7 +27,8 @@ describe('Supabase migrations', () => {
       '015_unique_exercise_media_url.sql',
       '016_tracking_optional_equipment_search_keys.sql',
       '017_progression_rule.sql',
-      '018_joint_stress.sql'
+      '018_joint_stress.sql',
+      '019_relation_sort_order.sql'
     ]);
   });
 

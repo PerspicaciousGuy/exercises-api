@@ -39,17 +39,20 @@ export const DETAIL_COLUMNS = [
   'exercise_equipment(equipment(slug,display_order))',
   'exercise_optional_equipment(equipment(slug,display_order))',
   relationEmbed('variations', 'variation_id'),
-  relationEmbed('progressions', 'progression_id'),
-  relationEmbed('regressions', 'regression_id'),
+  relationEmbed('progressions', 'progression_id', true),
+  relationEmbed('regressions', 'regression_id', true),
   'exercise_media(type,url,thumbnail_url,angle,caption,is_primary,sort_order,width,height,duration_seconds,status)'
 ].join(',');
 
 // The relation tables hold two foreign keys to `exercises`, so each embed names
 // the one to follow: rows owned by this exercise, pointing at the related one.
-function relationEmbed(key, relatedColumn) {
+// Progressions and regressions are ordered (`sort_order`, first = the suggested
+// next step), so their embeds carry it; variations are an unordered set.
+function relationEmbed(key, relatedColumn, ordered = false) {
   const table = `exercise_${key}`;
+  const order = ordered ? 'sort_order,' : '';
 
-  return `${key}:${table}!${table}_exercise_id_fkey(exercises!${table}_${relatedColumn}_fkey(id,slug,status))`;
+  return `${key}:${table}!${table}_exercise_id_fkey(${order}exercises!${table}_${relatedColumn}_fkey(id,slug,status))`;
 }
 
 export function mapExerciseSummary(row) {
@@ -131,12 +134,21 @@ function slugsByDisplayOrder(rows = [], referenceKey) {
 }
 
 // Matches the relation endpoints: links to inactive exercises are not shown.
+// Curated order first (`sort_order`, 0 = the suggested next step), then slug for
+// links with none, so an unordered set still serialises the same way every time.
 function activeExerciseRefs(rows = []) {
   return rows
-    .map((item) => item.exercises)
-    .filter((exercise) => exercise?.status === 'active')
-    .sort((a, b) => compare(a.slug, b.slug))
-    .map(({ id, slug }) => ({ id, slug }));
+    .filter((item) => item.exercises?.status === 'active')
+    .sort(
+      (a, b) =>
+        compareSortOrder(a.sort_order, b.sort_order) ||
+        compare(a.exercises.slug, b.exercises.slug)
+    )
+    .map(({ exercises: { id, slug } }) => ({ id, slug }));
+}
+
+function compareSortOrder(a, b) {
+  return (a ?? Number.MAX_SAFE_INTEGER) - (b ?? Number.MAX_SAFE_INTEGER);
 }
 
 function mapMedia(item) {

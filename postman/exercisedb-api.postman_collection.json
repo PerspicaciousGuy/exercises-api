@@ -5,7 +5,7 @@
       "description": "Liveness checks. No authentication required.",
       "item": [
         {
-          "id": "2e6aed7b-2243-4e48-b85a-cc6134256875",
+          "id": "4481302f-ef21-485e-8822-99599e2ccb80",
           "name": "Check API health",
           "request": {
             "name": "Check API health",
@@ -32,7 +32,7 @@
           },
           "response": [
             {
-              "id": "1bd79db5-e429-4d01-b90e-12a458a861c7",
+              "id": "0fde1078-ca2d-4934-80a6-203a649b55a8",
               "name": "The API is running.",
               "originalRequest": {
                 "url": {
@@ -87,7 +87,7 @@
       "description": "Developer accounts and API keys. Registration and login are public; everything under `/me` requires a key.\n",
       "item": [
         {
-          "id": "dc5dcddf-693f-43e0-aa09-b93588f103d3",
+          "id": "7eae9aad-5c8e-4db2-a213-adad575dc6bb",
           "name": "Register a developer account and issue the first API key",
           "request": {
             "name": "Register a developer account and issue the first API key",
@@ -131,7 +131,7 @@
           },
           "response": [
             {
-              "id": "df3e2154-6a04-4367-9ea6-c485cab96806",
+              "id": "b18f5351-1e3a-40fd-bda9-b2f722cd1507",
               "name": "Account created, with a one-time plaintext API key.",
               "originalRequest": {
                 "url": {
@@ -192,12 +192,12 @@
                   "value": "<string>"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"<uuid>\",\n      \"email\": \"<email>\",\n      \"tier\": \"enterprise\",\n      \"isAdmin\": \"<boolean>\",\n      \"isActive\": \"<boolean>\",\n      \"createdAt\": \"<dateTime>\",\n      \"name\": \"<string>\"\n    },\n    \"apiKey\": {\n      \"createdAt\": \"<dateTime>\",\n      \"id\": \"<uuid>\",\n      \"isActive\": \"<boolean>\",\n      \"key\": \"<string>\",\n      \"label\": \"<string>\",\n      \"lastUsedAt\": \"<dateTime>\",\n      \"expiresAt\": \"<dateTime>\"\n    }\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"<uuid>\",\n      \"email\": \"<email>\",\n      \"tier\": \"free\",\n      \"isAdmin\": \"<boolean>\",\n      \"isActive\": \"<boolean>\",\n      \"createdAt\": \"<dateTime>\",\n      \"name\": \"<string>\"\n    },\n    \"apiKey\": {\n      \"createdAt\": \"<dateTime>\",\n      \"id\": \"<uuid>\",\n      \"isActive\": \"<boolean>\",\n      \"key\": \"<string>\",\n      \"label\": \"<string>\",\n      \"lastUsedAt\": \"<dateTime>\",\n      \"expiresAt\": \"<dateTime>\"\n    }\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ef6b789b-160d-4598-9fa8-e7fce9835a6a",
+              "id": "45143dcc-b41d-4b71-8708-add76df312ca",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -254,7 +254,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9ddf853b-f056-4f94-8984-a56c3663880f",
+              "id": "5dfd0b22-5606-45a2-8ac0-2cc4bd233bb8",
               "name": "The request conflicts with existing state.",
               "originalRequest": {
                 "url": {
@@ -311,7 +311,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "48c2a39c-bce5-4074-8aa3-f59ac6b94536",
+              "id": "85498a9b-a19f-4a45-bcee-0ec8c419c4ed",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -374,7 +374,7 @@
           }
         },
         {
-          "id": "3c428945-3dd0-473c-8335-9cdef8ae3c80",
+          "id": "03b1b3b7-d141-441c-833d-2a743630c1f7",
           "name": "Log in and start a browser session",
           "request": {
             "name": "Log in and start a browser session",
@@ -418,7 +418,7 @@
           },
           "response": [
             {
-              "id": "1d500b9b-d20b-4b1f-bd97-4c51e44c3816",
+              "id": "c3a68e30-bf73-4cb9-82ce-a6fe55377402",
               "name": "Authenticated. A session cookie is set.",
               "originalRequest": {
                 "url": {
@@ -479,12 +479,12 @@
                   "value": "<string>"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"<uuid>\",\n      \"email\": \"<email>\",\n      \"tier\": \"pro\",\n      \"isAdmin\": \"<boolean>\",\n      \"isActive\": \"<boolean>\",\n      \"createdAt\": \"<dateTime>\",\n      \"name\": \"<string>\"\n    }\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"<uuid>\",\n      \"email\": \"<email>\",\n      \"tier\": \"basic\",\n      \"isAdmin\": \"<boolean>\",\n      \"isActive\": \"<boolean>\",\n      \"createdAt\": \"<dateTime>\",\n      \"name\": \"<string>\"\n    }\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "616c37d6-0d30-41a0-a240-9ad726f25696",
+              "id": "e18559e1-339f-4fac-bd67-b34f94250432",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -541,7 +541,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "05f3280d-b475-4eaa-a50f-cf2e4ae9095c",
+              "id": "365a1b0b-e8f0-4e20-9691-0a6c8fe8b75f",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -598,7 +598,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c4e562ef-7417-4b33-bffd-708931e32b4d",
+              "id": "9945e938-9f56-47c0-90a5-41f5f0e936aa",
               "name": "Authenticated, but not permitted. Premium exercises require a `pro` or `enterprise` tier; inactive accounts cannot log in.",
               "originalRequest": {
                 "url": {
@@ -655,7 +655,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3c455ef8-356c-4f11-bf25-23cbcf015c7c",
+              "id": "2f2dfdd2-54d7-441a-b2ce-4fd5355183ec",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -718,7 +718,7 @@
           }
         },
         {
-          "id": "63093199-ed3a-49a6-970c-ae96ce6913a5",
+          "id": "9e7ed8ed-a325-45e4-9114-f0f9c74ae416",
           "name": "End the current browser session",
           "request": {
             "name": "End the current browser session",
@@ -749,7 +749,7 @@
           },
           "response": [
             {
-              "id": "873ed0d2-b7f1-413f-9b3b-c81d06e482cf",
+              "id": "2fef3533-d611-49cf-a0be-a9db6e147c64",
               "name": "The session is revoked and the cookie cleared.",
               "originalRequest": {
                 "url": {
@@ -793,7 +793,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b4daa73c-2efa-47a4-8d70-18cddc6154ad",
+              "id": "3dbb285e-85e3-4494-a81e-cc9e3885c097",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -843,7 +843,7 @@
           }
         },
         {
-          "id": "cad862df-5f2d-4317-9654-bea877ef9a47",
+          "id": "d838f5c7-c8a7-4343-ad2f-aced8900d5d5",
           "name": "Get the current developer account",
           "request": {
             "name": "Get the current developer account",
@@ -886,7 +886,7 @@
           },
           "response": [
             {
-              "id": "2278b4cf-c771-4dc6-9f23-17430ec7104b",
+              "id": "9240db51-7f96-409a-833a-c07d8ca2a985",
               "name": "The account the API key belongs to.",
               "originalRequest": {
                 "url": {
@@ -924,12 +924,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"email\": \"<email>\",\n    \"tier\": \"enterprise\",\n    \"isAdmin\": \"<boolean>\",\n    \"isActive\": \"<boolean>\",\n    \"createdAt\": \"<dateTime>\",\n    \"name\": \"<string>\"\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"email\": \"<email>\",\n    \"tier\": \"basic\",\n    \"isAdmin\": \"<boolean>\",\n    \"isActive\": \"<boolean>\",\n    \"createdAt\": \"<dateTime>\",\n    \"name\": \"<string>\"\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f1c2b10b-90d4-4ec9-b284-440ad68c0981",
+              "id": "aa4853c2-0a1c-49c5-997a-134bfa04f924",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -972,7 +972,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e31f7538-21b7-4f46-a3f6-578dde0887a4",
+              "id": "f8fff49e-40e8-4d86-b7b9-8dde21a2c2e7",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -1024,7 +1024,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "df9fd737-4cc5-47bf-a956-47ad2294b19a",
+              "id": "e239ee16-bae8-4988-8192-a8e1fddcae80",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -1073,7 +1073,7 @@
           }
         },
         {
-          "id": "21bc75e5-323a-47a3-a9de-9e719124a4b6",
+          "id": "1a2f6f6d-3911-4d64-8b15-4c818787f324",
           "name": "List API keys for the current developer account",
           "request": {
             "name": "List API keys for the current developer account",
@@ -1120,7 +1120,7 @@
           },
           "response": [
             {
-              "id": "23a9df8e-9f8c-412e-8b9a-b0c2a3e457af",
+              "id": "7ccc8025-552c-4c16-b174-f02807bb4d56",
               "name": "API key metadata.",
               "originalRequest": {
                 "url": {
@@ -1164,7 +1164,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7c255071-19d7-48ce-afa7-6e50d18289f5",
+              "id": "9543c331-2746-46ae-be71-321c545c0f89",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -1208,7 +1208,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8e401663-9f7d-4839-996a-71d2970b95ee",
+              "id": "2e688626-3928-4fe3-9df4-b5515ceeda31",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -1261,7 +1261,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "4aa34d29-968b-461b-b8d0-c1e857bda998",
+              "id": "5043dab8-253a-4a69-875f-cd293b337479",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -1311,7 +1311,7 @@
           }
         },
         {
-          "id": "1a97caaf-10b0-4925-b8bd-b84e272dfee9",
+          "id": "9baf590e-fb74-4953-a524-c3ebc1c0bce6",
           "name": "Create a new API key",
           "request": {
             "name": "Create a new API key",
@@ -1368,7 +1368,7 @@
           },
           "response": [
             {
-              "id": "c06f29c5-2b79-480e-bf87-13402c8850ab",
+              "id": "3aebe2e5-1c28-4302-896d-bb24116ad4e6",
               "name": "The new key, including its one-time plaintext value.",
               "originalRequest": {
                 "url": {
@@ -1425,7 +1425,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "adfc8996-fc54-486b-bb0e-c747436ccbfb",
+              "id": "f9258e5f-0fef-4da9-964f-d90f220e789c",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -1482,7 +1482,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "eecf121e-9a12-44b1-bcd7-3ecd43506452",
+              "id": "9bf9326c-6ecc-4228-811d-44f67df391d9",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -1539,7 +1539,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "40b39a53-c6c5-4db0-ae71-5486643da2c1",
+              "id": "879f1eae-51bf-4618-af14-b68e34b2d56c",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -1605,7 +1605,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ed9d5c22-6794-484a-86c0-226cab8b1f2f",
+              "id": "9c2e3a29-8cac-4f69-a106-53b30e992851",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -1668,7 +1668,7 @@
           }
         },
         {
-          "id": "96a62fcc-ca98-424d-9885-2c241ecc263a",
+          "id": "116e8e94-8bdb-46f7-94d9-66286020dc02",
           "name": "Revoke an API key",
           "request": {
             "name": "Revoke an API key",
@@ -1724,7 +1724,7 @@
           },
           "response": [
             {
-              "id": "af183b56-f33e-4a26-8752-6bcccdafa285",
+              "id": "11d37c1f-3638-47d4-90d4-429cd58ef48e",
               "name": "The revoked key's metadata.",
               "originalRequest": {
                 "url": {
@@ -1780,7 +1780,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "600a342d-3af1-4159-a48d-463360a8b267",
+              "id": "123bf5aa-325c-4fc9-b335-11e1dc8479c0",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -1836,7 +1836,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8bf95cf0-a226-4f3a-a49b-4ed2351e7458",
+              "id": "04bd2532-7936-4a02-a3f3-4a46c67ec57c",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -1892,7 +1892,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "240a50e3-1359-4a4a-b2a4-9ef948d87b30",
+              "id": "48284c2b-8e2d-481f-b91e-8e79443cd720",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -1957,7 +1957,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "32153bc3-f2cc-43ae-85b9-fc33002f38ff",
+              "id": "b86eda31-55dc-431d-87a8-5e1715ce68ba",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -2019,7 +2019,7 @@
           }
         },
         {
-          "id": "17ef7574-7ae5-4842-8537-f0b6726d9e2a",
+          "id": "c05a1250-ad1a-4d27-826e-b6bd60a69727",
           "name": "Get daily usage for the current developer account",
           "request": {
             "name": "Get daily usage for the current developer account",
@@ -2063,7 +2063,7 @@
           },
           "response": [
             {
-              "id": "4ecbf873-37f0-4425-8a09-789ed48f0617",
+              "id": "ea624adb-f84e-4dc9-9b2b-e9cff33b5dca",
               "name": "One row per day, most recent first.",
               "originalRequest": {
                 "url": {
@@ -2107,7 +2107,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8d6b0d5d-ac8e-4ca0-85d4-c84a4acfbe5c",
+              "id": "ae607cdd-ccfd-4520-b954-bcb2f5c88d25",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -2151,7 +2151,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8cd661af-3475-42ac-aaf1-2432d2ac9670",
+              "id": "6708fda6-87f7-443e-94bd-5936f7eb2eea",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -2204,7 +2204,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "32c92ab3-fc63-424c-8af3-82d9927ad833",
+              "id": "aa6d8c2f-4594-46c3-85ef-02edbdc553a1",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -2260,7 +2260,7 @@
       "description": "The public catalog. Summaries carry the fields needed to render a list; details carry everything, including coaching cues and programming data.\n",
       "item": [
         {
-          "id": "6836375b-d049-4d4c-a43a-71fd551cf468",
+          "id": "41b25fd3-5c26-4dbc-a675-b86d375fbcd1",
           "name": "List public exercises",
           "request": {
             "name": "List public exercises",
@@ -2310,7 +2310,7 @@
                     "type": "text/plain"
                   },
                   "key": "difficulty",
-                  "value": "advanced"
+                  "value": "beginner"
                 },
                 {
                   "disabled": false,
@@ -2381,7 +2381,7 @@
           },
           "response": [
             {
-              "id": "15a98053-ee05-4657-8538-74f343e2aece",
+              "id": "0c546a93-ca98-49f0-ab55-7c9753d2877f",
               "name": "A page of exercise summaries.",
               "originalRequest": {
                 "url": {
@@ -2426,7 +2426,7 @@
                         "type": "text/plain"
                       },
                       "key": "difficulty",
-                      "value": "advanced"
+                      "value": "beginner"
                     },
                     {
                       "disabled": false,
@@ -2510,12 +2510,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"pull\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"offset\": \"<integer>\"\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"core\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"push\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"offset\": \"<integer>\"\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2a2e74bc-40c4-4cbf-b812-e0a112c82c43",
+              "id": "d77df2f6-da54-41b6-b844-8b54b607241d",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -2560,7 +2560,7 @@
                         "type": "text/plain"
                       },
                       "key": "difficulty",
-                      "value": "advanced"
+                      "value": "beginner"
                     },
                     {
                       "disabled": false,
@@ -2649,7 +2649,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7719e7d7-a4a3-4216-8d63-c8684359c8fc",
+              "id": "66ec122f-77f9-47bf-bae9-3976bf3c1e63",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -2694,7 +2694,7 @@
                         "type": "text/plain"
                       },
                       "key": "difficulty",
-                      "value": "advanced"
+                      "value": "beginner"
                     },
                     {
                       "disabled": false,
@@ -2783,7 +2783,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5a3920cc-7d8b-4738-be16-f62a4ffccf15",
+              "id": "d1965bad-2c52-4cd6-8186-8eb6902f81ae",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -2828,7 +2828,7 @@
                         "type": "text/plain"
                       },
                       "key": "difficulty",
-                      "value": "advanced"
+                      "value": "beginner"
                     },
                     {
                       "disabled": false,
@@ -2926,7 +2926,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "bff0b4db-fd0e-4688-8089-886eebd15435",
+              "id": "aa503a72-fbc9-4c54-ade6-52a07280dbd9",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -2971,7 +2971,7 @@
                         "type": "text/plain"
                       },
                       "key": "difficulty",
-                      "value": "advanced"
+                      "value": "beginner"
                     },
                     {
                       "disabled": false,
@@ -3066,7 +3066,7 @@
           }
         },
         {
-          "id": "e46aa901-178f-4be2-adf5-93a3be2fb294",
+          "id": "2d249531-6964-4f20-9a85-cf6d766f8792",
           "name": "Search exercises by name, alias, or exact tag",
           "request": {
             "name": "Search exercises by name, alias, or exact tag",
@@ -3122,7 +3122,7 @@
           },
           "response": [
             {
-              "id": "a5a17e55-d44d-47bd-a870-b395541bc55e",
+              "id": "e4cc6640-f1d0-40c8-bad1-ffe2cd832241",
               "name": "Matching exercise summaries.",
               "originalRequest": {
                 "url": {
@@ -3189,12 +3189,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"pull\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"offset\": \"<integer>\"\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"core\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"push\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"offset\": \"<integer>\"\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c0df2151-3d1e-40c5-b107-e4a51db6641c",
+              "id": "ace078b1-4789-45a7-88a2-cdcf3d19fe6f",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -3266,7 +3266,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "83a502a3-e46f-42ed-bb22-199fabab5324",
+              "id": "ba55693e-4892-4ffb-8cc8-002470a5a05f",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -3338,7 +3338,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "995de692-f492-491a-9e7c-c82a7cd94f3a",
+              "id": "2f4b04d5-797b-485c-82da-3958e70f0062",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -3419,7 +3419,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f068d45c-1139-45e4-af58-099b8b76e96d",
+              "id": "5a57d423-c1d7-4af2-be92-76143909c8fc",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -3497,7 +3497,7 @@
           }
         },
         {
-          "id": "4fb02320-381d-401f-a430-88be12840119",
+          "id": "f66d23db-e6a7-4610-9b4a-f6010406e0c4",
           "name": "Search exercise names without an API key",
           "request": {
             "name": "Search exercise names without an API key",
@@ -3538,7 +3538,7 @@
           },
           "response": [
             {
-              "id": "adfc78bb-ad51-4cf6-9fcc-fe7291742166",
+              "id": "2a89a4cf-a3d4-42d7-8f1a-f2bfbc8f3538",
               "name": "Up to 6 matching exercises, cacheable for 60 seconds.",
               "originalRequest": {
                 "url": {
@@ -3587,12 +3587,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": \"<boolean>\",\n  \"data\": [\n    {\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"advanced\"\n    },\n    {\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"beginner\"\n    }\n  ]\n}",
+              "body": "{\n  \"success\": \"<boolean>\",\n  \"data\": [\n    {\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"beginner\"\n    },\n    {\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"advanced\"\n    }\n  ]\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3fb32631-83c7-462f-bb26-77fe1a6f6704",
+              "id": "575b682c-400f-4a14-9e00-0944838d3fd8",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -3646,7 +3646,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5ef193e7-cb2f-43d0-a8d9-29763a593e27",
+              "id": "293db161-111b-40c9-b8eb-bbf0c17f0701",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -3709,7 +3709,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "71b2ff44-ab73-4571-a11a-0abd0733a52f",
+              "id": "256ec7f9-bc71-48fe-9d24-90f80a30540b",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -3769,7 +3769,7 @@
           }
         },
         {
-          "id": "11337fcc-0f05-422f-97ae-21cd3808adc3",
+          "id": "a1d4225b-a79d-48f4-b43d-b9ee0dbdbbb5",
           "name": "Fetch up to 50 exercises by id",
           "request": {
             "name": "Fetch up to 50 exercises by id",
@@ -3807,7 +3807,7 @@
           },
           "response": [
             {
-              "id": "41ca869c-bf23-4c53-8c09-6fbe16d40093",
+              "id": "e1f1e6d8-7995-4882-9e1e-dd0c83c7ece1",
               "name": "Full exercise details, premium rows filtered by tier.",
               "originalRequest": {
                 "url": {
@@ -3856,12 +3856,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"aliases\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"catalogVersion\": \"<integer>\",\n      \"contraindications\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"description\": \"<string>\",\n      \"difficulty\": \"intermediate\",\n      \"equipment\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"flags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"id\": \"<uuid>\",\n      \"instructions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"isPremium\": \"<boolean>\",\n      \"jointRegions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"mechanics\": \"compound\",\n      \"media\": [\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        },\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        }\n      ],\n      \"movementPattern\": \"squat\",\n      \"name\": \"<string>\",\n      \"primaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"programming\": {\n        \"perSide\": \"<boolean>\",\n        \"defaultSets\": \"<integer>\",\n        \"defaultReps\": \"<string>\",\n        \"defaultRepsMin\": \"<integer>\",\n        \"defaultRepsMax\": \"<integer>\",\n        \"defaultDistanceMetersMin\": \"<integer>\",\n        \"defaultDistanceMetersMax\": \"<integer>\",\n        \"defaultDurationSeconds\": \"<integer>\",\n        \"defaultDurationMinutes\": \"<integer>\"\n      },\n      \"progressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"regressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"secondaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"slug\": \"<string>\",\n      \"stabilizerMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"status\": \"draft\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"tips\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"variations\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"category\": \"<string>\",\n      \"breathingCues\": \"<string>\",\n      \"forceType\": \"static\",\n      \"position\": \"other\",\n      \"planeOfMotion\": \"multi_planar\",\n      \"laterality\": \"unilateral\",\n      \"loadType\": \"free_weight\",\n      \"skillType\": \"coordination\",\n      \"progressionRule\": {\n        \"model\": \"reps\",\n        \"loadStepKg\": \"<number>\",\n        \"loadStepLb\": \"<number>\",\n        \"durationStepSeconds\": \"<integer>\",\n        \"distanceStepMeters\": \"<number>\",\n        \"stallSessions\": \"<integer>\",\n        \"resetPercent\": \"<number>\",\n        \"note\": \"<string>\"\n      },\n      \"jointStress\": {\n        \"key_0\": \"high\",\n        \"key_1\": \"none\",\n        \"key_2\": \"moderate\"\n      },\n      \"gentlerSwaps\": {\n        \"key_0\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"key_1\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ]\n      },\n      \"trackingType\": \"weight_distance\",\n      \"optionalEquipment\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"aliases\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"catalogVersion\": \"<integer>\",\n      \"contraindications\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"description\": \"<string>\",\n      \"difficulty\": \"advanced\",\n      \"equipment\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"flags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"id\": \"<uuid>\",\n      \"instructions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"isPremium\": \"<boolean>\",\n      \"jointRegions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"mechanics\": \"compound\",\n      \"media\": [\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        },\n        {\n          \"type\": \"video\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        }\n      ],\n      \"movementPattern\": \"pull\",\n      \"name\": \"<string>\",\n      \"primaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"programming\": {\n        \"perSide\": \"<boolean>\",\n        \"defaultSets\": \"<integer>\",\n        \"defaultReps\": \"<string>\",\n        \"defaultRepsMin\": \"<integer>\",\n        \"defaultRepsMax\": \"<integer>\",\n        \"defaultDistanceMetersMin\": \"<integer>\",\n        \"defaultDistanceMetersMax\": \"<integer>\",\n        \"defaultDurationSeconds\": \"<integer>\",\n        \"defaultDurationMinutes\": \"<integer>\"\n      },\n      \"progressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"regressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"secondaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"slug\": \"<string>\",\n      \"stabilizerMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"status\": \"draft\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"tips\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"variations\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"category\": \"<string>\",\n      \"breathingCues\": \"<string>\",\n      \"forceType\": \"compound\",\n      \"position\": \"kneeling\",\n      \"planeOfMotion\": \"sagittal\",\n      \"laterality\": \"alternating\",\n      \"loadType\": \"band\",\n      \"skillType\": \"balance\",\n      \"progressionRule\": {\n        \"model\": \"load_then_reps\",\n        \"loadStepKg\": \"<number>\",\n        \"loadStepLb\": \"<number>\",\n        \"durationStepSeconds\": \"<integer>\",\n        \"distanceStepMeters\": \"<number>\",\n        \"stallSessions\": \"<integer>\",\n        \"resetPercent\": \"<number>\",\n        \"note\": \"<string>\"\n      },\n      \"jointStress\": {\n        \"key_0\": \"low\",\n        \"key_1\": \"none\"\n      },\n      \"gentlerSwaps\": {\n        \"key_0\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ]\n      },\n      \"trackingType\": \"reps\",\n      \"optionalEquipment\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"aliases\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"catalogVersion\": \"<integer>\",\n      \"contraindications\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"description\": \"<string>\",\n      \"difficulty\": \"intermediate\",\n      \"equipment\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"flags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"id\": \"<uuid>\",\n      \"instructions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"isPremium\": \"<boolean>\",\n      \"jointRegions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"mechanics\": \"isolation\",\n      \"media\": [\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        },\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        }\n      ],\n      \"movementPattern\": \"hinge\",\n      \"name\": \"<string>\",\n      \"primaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"programming\": {\n        \"perSide\": \"<boolean>\",\n        \"defaultSets\": \"<integer>\",\n        \"defaultReps\": \"<string>\",\n        \"defaultRepsMin\": \"<integer>\",\n        \"defaultRepsMax\": \"<integer>\",\n        \"defaultDistanceMetersMin\": \"<integer>\",\n        \"defaultDistanceMetersMax\": \"<integer>\",\n        \"defaultDurationSeconds\": \"<integer>\",\n        \"defaultDurationMinutes\": \"<integer>\"\n      },\n      \"progressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"regressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"secondaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"slug\": \"<string>\",\n      \"stabilizerMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"status\": \"draft\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"tips\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"variations\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"category\": \"<string>\",\n      \"breathingCues\": \"<string>\",\n      \"forceType\": \"static\",\n      \"position\": \"seated\",\n      \"planeOfMotion\": \"frontal\",\n      \"laterality\": \"bilateral\",\n      \"loadType\": \"machine\",\n      \"skillType\": \"endurance\",\n      \"progressionRule\": {\n        \"model\": \"duration\",\n        \"loadStepKg\": \"<number>\",\n        \"loadStepLb\": \"<number>\",\n        \"durationStepSeconds\": \"<integer>\",\n        \"distanceStepMeters\": \"<number>\",\n        \"stallSessions\": \"<integer>\",\n        \"resetPercent\": \"<number>\",\n        \"note\": \"<string>\"\n      },\n      \"jointStress\": {\n        \"key_0\": \"low\",\n        \"key_1\": \"low\",\n        \"key_2\": \"low\"\n      },\n      \"gentlerSwaps\": {\n        \"key_0\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ]\n      },\n      \"trackingType\": \"weight_duration\",\n      \"optionalEquipment\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"aliases\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"catalogVersion\": \"<integer>\",\n      \"contraindications\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"description\": \"<string>\",\n      \"difficulty\": \"intermediate\",\n      \"equipment\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"flags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"id\": \"<uuid>\",\n      \"instructions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"isPremium\": \"<boolean>\",\n      \"jointRegions\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"mechanics\": \"isolation\",\n      \"media\": [\n        {\n          \"type\": \"gif\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        },\n        {\n          \"type\": \"video\",\n          \"url\": \"<uri>\",\n          \"isPrimary\": \"<boolean>\",\n          \"sortOrder\": \"<integer>\",\n          \"thumbnailUrl\": \"<uri>\",\n          \"angle\": \"<string>\",\n          \"caption\": \"<string>\",\n          \"width\": \"<integer>\",\n          \"height\": \"<integer>\",\n          \"durationSeconds\": \"<integer>\"\n        }\n      ],\n      \"movementPattern\": \"squat\",\n      \"name\": \"<string>\",\n      \"primaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"programming\": {\n        \"perSide\": \"<boolean>\",\n        \"defaultSets\": \"<integer>\",\n        \"defaultReps\": \"<string>\",\n        \"defaultRepsMin\": \"<integer>\",\n        \"defaultRepsMax\": \"<integer>\",\n        \"defaultDistanceMetersMin\": \"<integer>\",\n        \"defaultDistanceMetersMax\": \"<integer>\",\n        \"defaultDurationSeconds\": \"<integer>\",\n        \"defaultDurationMinutes\": \"<integer>\"\n      },\n      \"progressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"regressions\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"secondaryMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"slug\": \"<string>\",\n      \"stabilizerMuscles\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"status\": \"active\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"tips\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"variations\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"category\": \"<string>\",\n      \"breathingCues\": \"<string>\",\n      \"forceType\": \"pull\",\n      \"position\": \"standing\",\n      \"planeOfMotion\": \"transverse\",\n      \"laterality\": \"bilateral\",\n      \"loadType\": \"band\",\n      \"skillType\": \"strength\",\n      \"progressionRule\": {\n        \"model\": \"double\",\n        \"loadStepKg\": \"<number>\",\n        \"loadStepLb\": \"<number>\",\n        \"durationStepSeconds\": \"<integer>\",\n        \"distanceStepMeters\": \"<number>\",\n        \"stallSessions\": \"<integer>\",\n        \"resetPercent\": \"<number>\",\n        \"note\": \"<string>\"\n      },\n      \"jointStress\": {\n        \"key_0\": \"none\",\n        \"key_1\": \"moderate\",\n        \"key_2\": \"moderate\"\n      },\n      \"gentlerSwaps\": {\n        \"key_0\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ]\n      },\n      \"trackingType\": \"band_reps\",\n      \"optionalEquipment\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0e306706-a595-4bce-a008-6da4c08d2bb8",
+              "id": "fc50f32b-3cab-43d7-b93b-a48f92d771ca",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -3915,7 +3915,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c4cb9735-edb7-4f19-a06d-3d9ba7ec3498",
+              "id": "6a7f0683-6233-4869-a050-52ef8cc42cc0",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -3969,7 +3969,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "975a8570-d035-4308-a930-952d8d19b04e",
+              "id": "b681f528-4c95-49b5-a112-4db779cd0310",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -4032,7 +4032,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5f1614ed-25f5-4586-a56b-202dbddbac50",
+              "id": "a8a2ddaa-8a23-4c1d-98b6-6b59aeb561df",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -4092,7 +4092,7 @@
           }
         },
         {
-          "id": "9333d16c-44b8-4ac4-aaa6-43e5207addf1",
+          "id": "5a227297-76d1-4c00-b7f7-8ce7f2f89744",
           "name": "Get an exercise by slug",
           "request": {
             "name": "Get an exercise by slug",
@@ -4132,7 +4132,7 @@
           },
           "response": [
             {
-              "id": "4f3101b0-981d-41de-95e8-660eaa6c9513",
+              "id": "6d8ee59d-4bd4-44a2-84c1-813ba8f0d11e",
               "name": "Full exercise detail.",
               "originalRequest": {
                 "url": {
@@ -4183,12 +4183,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"aliases\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"catalogVersion\": \"<integer>\",\n    \"contraindications\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"description\": \"<string>\",\n    \"difficulty\": \"intermediate\",\n    \"equipment\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"flags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"id\": \"<uuid>\",\n    \"instructions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"isPremium\": \"<boolean>\",\n    \"jointRegions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"mechanics\": \"compound\",\n    \"media\": [\n      {\n        \"type\": \"gif\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      },\n      {\n        \"type\": \"video\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      }\n    ],\n    \"movementPattern\": \"rotation\",\n    \"name\": \"<string>\",\n    \"primaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"programming\": {\n      \"perSide\": \"<boolean>\",\n      \"defaultSets\": \"<integer>\",\n      \"defaultReps\": \"<string>\",\n      \"defaultRepsMin\": \"<integer>\",\n      \"defaultRepsMax\": \"<integer>\",\n      \"defaultDistanceMetersMin\": \"<integer>\",\n      \"defaultDistanceMetersMax\": \"<integer>\",\n      \"defaultDurationSeconds\": \"<integer>\",\n      \"defaultDurationMinutes\": \"<integer>\"\n    },\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"secondaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"slug\": \"<string>\",\n    \"stabilizerMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"status\": \"deprecated\",\n    \"tags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"tips\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"updatedAt\": \"<dateTime>\",\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"category\": \"<string>\",\n    \"breathingCues\": \"<string>\",\n    \"forceType\": \"push\",\n    \"position\": \"other\",\n    \"planeOfMotion\": \"sagittal\",\n    \"laterality\": \"alternating\",\n    \"loadType\": \"cable\",\n    \"skillType\": \"strength\",\n    \"progressionRule\": {\n      \"model\": \"duration\",\n      \"loadStepKg\": \"<number>\",\n      \"loadStepLb\": \"<number>\",\n      \"durationStepSeconds\": \"<integer>\",\n      \"distanceStepMeters\": \"<number>\",\n      \"stallSessions\": \"<integer>\",\n      \"resetPercent\": \"<number>\",\n      \"note\": \"<string>\"\n    },\n    \"jointStress\": {\n      \"key_0\": \"none\"\n    },\n    \"gentlerSwaps\": {\n      \"key_0\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"key_1\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ]\n    },\n    \"trackingType\": \"distance_duration\",\n    \"optionalEquipment\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"aliases\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"catalogVersion\": \"<integer>\",\n    \"contraindications\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"description\": \"<string>\",\n    \"difficulty\": \"advanced\",\n    \"equipment\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"flags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"id\": \"<uuid>\",\n    \"instructions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"isPremium\": \"<boolean>\",\n    \"jointRegions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"mechanics\": \"isolation\",\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      },\n      {\n        \"type\": \"thumbnail\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      }\n    ],\n    \"movementPattern\": \"push\",\n    \"name\": \"<string>\",\n    \"primaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"programming\": {\n      \"perSide\": \"<boolean>\",\n      \"defaultSets\": \"<integer>\",\n      \"defaultReps\": \"<string>\",\n      \"defaultRepsMin\": \"<integer>\",\n      \"defaultRepsMax\": \"<integer>\",\n      \"defaultDistanceMetersMin\": \"<integer>\",\n      \"defaultDistanceMetersMax\": \"<integer>\",\n      \"defaultDurationSeconds\": \"<integer>\",\n      \"defaultDurationMinutes\": \"<integer>\"\n    },\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"secondaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"slug\": \"<string>\",\n    \"stabilizerMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"status\": \"draft\",\n    \"tags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"tips\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"updatedAt\": \"<dateTime>\",\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"category\": \"<string>\",\n    \"breathingCues\": \"<string>\",\n    \"forceType\": \"push\",\n    \"position\": \"kneeling\",\n    \"planeOfMotion\": \"transverse\",\n    \"laterality\": \"single_side\",\n    \"loadType\": \"band\",\n    \"skillType\": \"endurance\",\n    \"progressionRule\": {\n      \"model\": \"none\",\n      \"loadStepKg\": \"<number>\",\n      \"loadStepLb\": \"<number>\",\n      \"durationStepSeconds\": \"<integer>\",\n      \"distanceStepMeters\": \"<number>\",\n      \"stallSessions\": \"<integer>\",\n      \"resetPercent\": \"<number>\",\n      \"note\": \"<string>\"\n    },\n    \"jointStress\": {\n      \"key_0\": \"low\",\n      \"key_1\": \"high\",\n      \"key_2\": \"low\"\n    },\n    \"gentlerSwaps\": {\n      \"key_0\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"key_1\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ]\n    },\n    \"trackingType\": \"distance_duration\",\n    \"optionalEquipment\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "fd56273a-9366-4dd9-a666-6881175af31a",
+              "id": "e07ea8e4-be86-4e74-a946-ddb2b662ac3c",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -4244,7 +4244,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "4cf1adf2-763f-4770-be59-98de69670e36",
+              "id": "58443891-1e67-4c25-b9c3-9be5897b6534",
               "name": "Authenticated, but not permitted. Premium exercises require a `pro` or `enterprise` tier; inactive accounts cannot log in.",
               "originalRequest": {
                 "url": {
@@ -4300,7 +4300,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6b41a04a-3aa6-4e83-a198-aeb4b67f6cb9",
+              "id": "315bb645-4693-4c89-9507-dc8551d97d3d",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -4356,7 +4356,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8d84dd14-f3ae-4695-adf8-c3a3f463781c",
+              "id": "5eae8aca-15a7-4e26-9d2b-66f49cf28dbb",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -4421,7 +4421,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9aeedeb8-f696-49d3-ba26-8db2279aa67b",
+              "id": "27816d13-6d09-4c2b-926b-016d062bc8d6",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -4483,7 +4483,7 @@
           }
         },
         {
-          "id": "427b1067-bd2e-404b-a3eb-8b0ace3540ab",
+          "id": "0af6142e-20a1-454d-ac79-bf3b7619ab8b",
           "name": "Get variations, progressions, and regressions together",
           "request": {
             "name": "Get variations, progressions, and regressions together",
@@ -4523,7 +4523,7 @@
           },
           "response": [
             {
-              "id": "cfe6d92f-f1e8-4061-9e91-1c86b93d24f0",
+              "id": "dfda96fe-c682-43a2-b192-e55687f00150",
               "name": "The three relation groups, each a list of summaries.",
               "originalRequest": {
                 "url": {
@@ -4574,12 +4574,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"advanced\",\n        \"movementPattern\": \"carry\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"beginner\",\n        \"movementPattern\": \"hinge\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ],\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"advanced\",\n        \"movementPattern\": \"pull\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"active\",\n        \"difficulty\": \"intermediate\",\n        \"movementPattern\": \"squat\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"beginner\",\n        \"movementPattern\": \"gait\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"intermediate\",\n        \"movementPattern\": \"rotation\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ]\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"draft\",\n        \"difficulty\": \"beginner\",\n        \"movementPattern\": \"squat\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"advanced\",\n        \"movementPattern\": \"hinge\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ],\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"draft\",\n        \"difficulty\": \"beginner\",\n        \"movementPattern\": \"squat\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"beginner\",\n        \"movementPattern\": \"core\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"active\",\n        \"difficulty\": \"intermediate\",\n        \"movementPattern\": \"core\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"deprecated\",\n        \"difficulty\": \"advanced\",\n        \"movementPattern\": \"squat\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"category\": \"<string>\",\n        \"isPremium\": \"<boolean>\"\n      }\n    ]\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "bac25027-5133-4d69-8cc4-cc1bf6b666f4",
+              "id": "c594e50c-0f6b-499e-bb37-47fa5ef179c9",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -4635,7 +4635,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b78acbff-77bc-460c-b429-bdd30034fa1b",
+              "id": "38dd5e9e-892a-49dc-a741-bc9d0f2c2c6e",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -4691,7 +4691,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a411b6f4-dce5-4a73-9bb6-932b8461dbf2",
+              "id": "8e6cd1cc-f326-4553-a616-6fa923540d46",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -4756,7 +4756,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ea1b68cc-b5dc-46f3-8882-01e48d95ef2e",
+              "id": "763b39c3-8bf4-4651-9ad4-0a6415652e2b",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -4818,7 +4818,7 @@
           }
         },
         {
-          "id": "8ce9bee8-9db2-4b4b-8612-b828292a94e5",
+          "id": "f92ca4d3-bfb8-4d2f-bb43-f29074b24b81",
           "name": "Get exercise variations",
           "request": {
             "name": "Get exercise variations",
@@ -4858,7 +4858,7 @@
           },
           "response": [
             {
-              "id": "3358eeff-c4bc-42dc-8226-555c13c77e43",
+              "id": "b1e94f73-efee-4443-8cb6-9e7ce6169304",
               "name": "Variation summaries.",
               "originalRequest": {
                 "url": {
@@ -4909,12 +4909,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "bee7b55c-3ce9-4d14-bf86-1a4cb3997980",
+              "id": "4356f1b7-128f-453e-8a3c-8f35b5299678",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -4970,7 +4970,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "71b2649d-0c07-484a-b7d5-1b3157ab03e3",
+              "id": "edd93e0f-7408-473e-aeda-e4f98c118251",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -5026,7 +5026,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7a79f815-5fed-4440-9d7f-974833be00f5",
+              "id": "a57b9e5b-0ed5-4fe3-976d-b5aaefa5a3b6",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -5091,7 +5091,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "10ea3ba5-2570-4231-ab66-75cc8baa46b8",
+              "id": "6f850333-9239-41f6-8e6a-209f7f64de6a",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -5153,12 +5153,12 @@
           }
         },
         {
-          "id": "d77002a8-0964-4712-9b4a-435a12e74fd6",
+          "id": "6ada40d3-5d86-4c4a-84d9-b46dcd9e291b",
           "name": "Get exercise progressions",
           "request": {
             "name": "Get exercise progressions",
             "description": {
-              "content": "Harder movements that build on this one.",
+              "content": "Harder movements that build on this one, **the suggested next step first**: the smallest step up, preferring the same equipment.\n",
               "type": "text/plain"
             },
             "url": {
@@ -5196,7 +5196,7 @@
           },
           "response": [
             {
-              "id": "ca60f703-69b0-4fd5-ba9a-022322dcb0a6",
+              "id": "4023123b-12b5-4aa6-a495-ab4f60814605",
               "name": "Progression summaries.",
               "originalRequest": {
                 "url": {
@@ -5247,12 +5247,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a10ece66-a99f-40b1-a276-092fa5405906",
+              "id": "b00d212f-94e8-44a2-b97a-e0bd54e55b82",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -5308,7 +5308,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "fc311889-0650-4dcd-b218-bb74ffc01f1c",
+              "id": "936f60c7-a57b-4853-9d40-09136650789a",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -5364,7 +5364,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "98771337-8b36-4126-9132-f875f0f01c4b",
+              "id": "420ae047-e72e-4352-9960-16081b4fe979",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -5429,7 +5429,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e2cdf111-bf8c-47b1-992f-e707eac1c525",
+              "id": "e4b7d8f8-df19-41c1-bfc5-90162da4f6cf",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -5491,12 +5491,12 @@
           }
         },
         {
-          "id": "e715df51-342c-45ac-832d-e9ff48ff5e78",
+          "id": "50a541b2-47db-47c5-94e6-2d6573b8ce80",
           "name": "Get exercise regressions",
           "request": {
             "name": "Get exercise regressions",
             "description": {
-              "content": "Easier movements that lead up to this one.",
+              "content": "Easier movements that lead up to this one, **the suggested next step down first**: the smallest step down, preferring the same equipment.\n",
               "type": "text/plain"
             },
             "url": {
@@ -5534,7 +5534,7 @@
           },
           "response": [
             {
-              "id": "3713f725-f495-4e80-9e6c-d2ea16745068",
+              "id": "45ea3372-9120-49f2-8b15-d07f24a9a401",
               "name": "Regression summaries.",
               "originalRequest": {
                 "url": {
@@ -5585,12 +5585,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "453b2cf4-8d48-46e3-8120-a89cdc470629",
+              "id": "daadbaa5-9a81-420f-918a-1ad47f3106ab",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -5646,7 +5646,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0da240eb-ac37-4348-b1a8-7e16d73a2c9f",
+              "id": "13ff8423-b984-4051-9ead-5de3f7bab796",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -5702,7 +5702,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c52a2df0-d2f5-4ed0-8618-92f3db119bcc",
+              "id": "0a86a4dd-73aa-4f21-af1d-be362619a76a",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -5767,7 +5767,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ae234ce2-13b2-46b7-8028-f2ecc2cf160f",
+              "id": "cc9f5067-c842-4f9d-85ae-83dc1bfb756a",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -5829,7 +5829,7 @@
           }
         },
         {
-          "id": "fb996d9b-04bb-49b2-a95c-47fa0f6d13f2",
+          "id": "0245a02f-39ad-4cdb-9aec-d5868c4f93cb",
           "name": "Get equipment-aware substitutes for an exercise",
           "request": {
             "name": "Get equipment-aware substitutes for an exercise",
@@ -5882,7 +5882,7 @@
           },
           "response": [
             {
-              "id": "5da66e27-5611-45e6-ae24-11e51f5a58ff",
+              "id": "b0478e4a-0ec2-4ede-bdf4-b995593b855a",
               "name": "Substitute summaries the caller can perform.",
               "originalRequest": {
                 "url": {
@@ -5943,12 +5943,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"rotation\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"beginner\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b60f1ddc-b1db-42e9-ba41-a5b4f077500b",
+              "id": "e60e4208-c9d6-4196-be57-2532b5cba1b3",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -6014,7 +6014,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "33b04470-3a3a-46fd-a877-1189b64f2694",
+              "id": "247a7d92-2fa6-42cf-a8ad-64b3c76e7dd8",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -6080,7 +6080,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0bc46fe1-12bc-4fab-9d44-e49531f6c537",
+              "id": "8aadf9dc-03b0-4afa-9885-ad98320ceb3d",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -6155,7 +6155,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "fe4a9d05-9697-43b8-832f-416f6041b0b5",
+              "id": "da66e929-1494-4278-a58b-38d09a55c6cb",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -6227,7 +6227,7 @@
           }
         },
         {
-          "id": "9eaeffb0-29d1-49f5-b596-b2c408532ca8",
+          "id": "20a92367-bced-46b4-b2d8-bf704f46ff7d",
           "name": "Get an exercise by id",
           "request": {
             "name": "Get an exercise by id",
@@ -6266,7 +6266,7 @@
           },
           "response": [
             {
-              "id": "e9e3ea3a-fcbd-48a2-9543-089b2645b86a",
+              "id": "293967a0-093f-4a74-81c4-2005304d5b71",
               "name": "Full exercise detail.",
               "originalRequest": {
                 "url": {
@@ -6316,12 +6316,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"aliases\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"catalogVersion\": \"<integer>\",\n    \"contraindications\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"description\": \"<string>\",\n    \"difficulty\": \"intermediate\",\n    \"equipment\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"flags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"id\": \"<uuid>\",\n    \"instructions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"isPremium\": \"<boolean>\",\n    \"jointRegions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"mechanics\": \"compound\",\n    \"media\": [\n      {\n        \"type\": \"gif\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      },\n      {\n        \"type\": \"video\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      }\n    ],\n    \"movementPattern\": \"rotation\",\n    \"name\": \"<string>\",\n    \"primaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"programming\": {\n      \"perSide\": \"<boolean>\",\n      \"defaultSets\": \"<integer>\",\n      \"defaultReps\": \"<string>\",\n      \"defaultRepsMin\": \"<integer>\",\n      \"defaultRepsMax\": \"<integer>\",\n      \"defaultDistanceMetersMin\": \"<integer>\",\n      \"defaultDistanceMetersMax\": \"<integer>\",\n      \"defaultDurationSeconds\": \"<integer>\",\n      \"defaultDurationMinutes\": \"<integer>\"\n    },\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"secondaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"slug\": \"<string>\",\n    \"stabilizerMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"status\": \"deprecated\",\n    \"tags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"tips\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"updatedAt\": \"<dateTime>\",\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"category\": \"<string>\",\n    \"breathingCues\": \"<string>\",\n    \"forceType\": \"push\",\n    \"position\": \"other\",\n    \"planeOfMotion\": \"sagittal\",\n    \"laterality\": \"alternating\",\n    \"loadType\": \"cable\",\n    \"skillType\": \"strength\",\n    \"progressionRule\": {\n      \"model\": \"duration\",\n      \"loadStepKg\": \"<number>\",\n      \"loadStepLb\": \"<number>\",\n      \"durationStepSeconds\": \"<integer>\",\n      \"distanceStepMeters\": \"<number>\",\n      \"stallSessions\": \"<integer>\",\n      \"resetPercent\": \"<number>\",\n      \"note\": \"<string>\"\n    },\n    \"jointStress\": {\n      \"key_0\": \"none\"\n    },\n    \"gentlerSwaps\": {\n      \"key_0\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"key_1\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ]\n    },\n    \"trackingType\": \"distance_duration\",\n    \"optionalEquipment\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"aliases\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"catalogVersion\": \"<integer>\",\n    \"contraindications\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"description\": \"<string>\",\n    \"difficulty\": \"advanced\",\n    \"equipment\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"flags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"id\": \"<uuid>\",\n    \"instructions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"isPremium\": \"<boolean>\",\n    \"jointRegions\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"mechanics\": \"isolation\",\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      },\n      {\n        \"type\": \"thumbnail\",\n        \"url\": \"<uri>\",\n        \"isPrimary\": \"<boolean>\",\n        \"sortOrder\": \"<integer>\",\n        \"thumbnailUrl\": \"<uri>\",\n        \"angle\": \"<string>\",\n        \"caption\": \"<string>\",\n        \"width\": \"<integer>\",\n        \"height\": \"<integer>\",\n        \"durationSeconds\": \"<integer>\"\n      }\n    ],\n    \"movementPattern\": \"push\",\n    \"name\": \"<string>\",\n    \"primaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"programming\": {\n      \"perSide\": \"<boolean>\",\n      \"defaultSets\": \"<integer>\",\n      \"defaultReps\": \"<string>\",\n      \"defaultRepsMin\": \"<integer>\",\n      \"defaultRepsMax\": \"<integer>\",\n      \"defaultDistanceMetersMin\": \"<integer>\",\n      \"defaultDistanceMetersMax\": \"<integer>\",\n      \"defaultDurationSeconds\": \"<integer>\",\n      \"defaultDurationMinutes\": \"<integer>\"\n    },\n    \"progressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"regressions\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"secondaryMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"slug\": \"<string>\",\n    \"stabilizerMuscles\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"status\": \"draft\",\n    \"tags\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"tips\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"updatedAt\": \"<dateTime>\",\n    \"variations\": [\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"slug\": \"<string>\"\n      }\n    ],\n    \"category\": \"<string>\",\n    \"breathingCues\": \"<string>\",\n    \"forceType\": \"push\",\n    \"position\": \"kneeling\",\n    \"planeOfMotion\": \"transverse\",\n    \"laterality\": \"single_side\",\n    \"loadType\": \"band\",\n    \"skillType\": \"endurance\",\n    \"progressionRule\": {\n      \"model\": \"none\",\n      \"loadStepKg\": \"<number>\",\n      \"loadStepLb\": \"<number>\",\n      \"durationStepSeconds\": \"<integer>\",\n      \"distanceStepMeters\": \"<number>\",\n      \"stallSessions\": \"<integer>\",\n      \"resetPercent\": \"<number>\",\n      \"note\": \"<string>\"\n    },\n    \"jointStress\": {\n      \"key_0\": \"low\",\n      \"key_1\": \"high\",\n      \"key_2\": \"low\"\n    },\n    \"gentlerSwaps\": {\n      \"key_0\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ],\n      \"key_1\": [\n        {\n          \"id\": \"<uuid>\",\n          \"slug\": \"<string>\"\n        }\n      ]\n    },\n    \"trackingType\": \"distance_duration\",\n    \"optionalEquipment\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c1cfc0b2-9853-4fe7-86c1-0b355e0a3dc4",
+              "id": "871c6ed0-f0c5-4850-abce-fbb464fac5ca",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -6376,7 +6376,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6e6ddd31-006b-4afd-8af0-b34476d43e11",
+              "id": "752f6ced-2738-45b0-b18a-1a7b01d522ce",
               "name": "Authenticated, but not permitted. Premium exercises require a `pro` or `enterprise` tier; inactive accounts cannot log in.",
               "originalRequest": {
                 "url": {
@@ -6431,7 +6431,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d682a68d-750f-408f-85ad-87d15e4a124f",
+              "id": "9c578055-ad6f-4eda-ac7b-cb061ae9caa0",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -6486,7 +6486,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "45b17747-a7e1-424c-85be-547704c2b22e",
+              "id": "e3740b7d-6dac-47b7-9679-d432367dbacc",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -6550,7 +6550,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "bf32e3b5-fa48-45a4-a5b2-4a28f5bafbae",
+              "id": "066847b6-38ad-4db5-98e4-d43060a3a532",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -6617,7 +6617,7 @@
       "description": "Stateless analysis over the relationship graph — coverage of a set of exercises, and equipment-aware substitutes. No workout data is stored.\n",
       "item": [
         {
-          "id": "6de5ff8a-3aa6-4f0c-bba8-182203bef155",
+          "id": "df5de54f-c7f0-4ae8-a1dd-8f0025de12f6",
           "name": "Find the progression path from one exercise up to another",
           "request": {
             "name": "Find the progression path from one exercise up to another",
@@ -6670,7 +6670,7 @@
           },
           "response": [
             {
-              "id": "3232f6f7-16f8-4c3c-8408-a9c8549ecc8d",
+              "id": "05d9a835-9ca7-43bf-801e-ef073603c215",
               "name": "The ordered path as exercise summaries, or `null` when no progression path exists.",
               "originalRequest": {
                 "url": {
@@ -6731,12 +6731,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"active\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"hinge\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"draft\",\n      \"difficulty\": \"intermediate\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"status\": \"deprecated\",\n      \"difficulty\": \"advanced\",\n      \"movementPattern\": \"gait\",\n      \"tags\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"updatedAt\": \"<dateTime>\",\n      \"category\": \"<string>\",\n      \"isPremium\": \"<boolean>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5ce59fe1-efe7-45d6-8537-79156eca939c",
+              "id": "e572c0be-70a7-47c8-9cc0-a8f3e0a067cc",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -6802,7 +6802,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6ad2bb89-b2ed-4b36-8aae-9f296ffa334c",
+              "id": "7d4043a9-07a1-4025-8326-5ec505176a80",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -6868,7 +6868,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "53aa4bed-d72f-40b4-8a87-62db790788ef",
+              "id": "8e253514-4c95-4d4a-81bd-d68bb1e507e9",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -6934,7 +6934,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "adc31602-e0d4-4696-9c5d-0e0af1f572c0",
+              "id": "814a7ceb-5520-4820-b661-4746a06088a8",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -7009,7 +7009,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f18ac144-7cf5-445c-96f5-6a4ee9a8fe1e",
+              "id": "9936735d-9d55-48b4-a192-87503aa28df4",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -7081,7 +7081,7 @@
           }
         },
         {
-          "id": "82baef82-593c-45c8-a473-144e3c10c605",
+          "id": "3f1b7b44-c64c-4edb-ae8f-c62f8b776402",
           "name": "Analyze muscle and movement coverage for a set of exercises",
           "request": {
             "name": "Analyze muscle and movement coverage for a set of exercises",
@@ -7125,7 +7125,7 @@
           },
           "response": [
             {
-              "id": "c8411be2-1567-4483-be95-f565dafce92d",
+              "id": "575cb39e-adb5-48b4-87d9-ff5fefb64cd7",
               "name": "The coverage report for the set.",
               "originalRequest": {
                 "url": {
@@ -7182,7 +7182,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "692a57b8-8b48-496b-8952-4cd22c0a1e8c",
+              "id": "ea57f23b-2590-4aca-b16e-016da484748e",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -7239,7 +7239,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "328f6767-91c2-4385-ad46-90246b74a3ae",
+              "id": "95a6d728-2404-448d-9899-578bf0642ef0",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -7296,7 +7296,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "384a26df-4a17-48eb-93bb-46b75f271cbf",
+              "id": "898ebc10-2038-4cec-8be8-6556d360725d",
               "name": "No such resource.",
               "originalRequest": {
                 "url": {
@@ -7353,7 +7353,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a13813be-1b26-4f31-9a5f-fc75a63d2098",
+              "id": "17c8fe46-6b40-48f0-aa6a-67153011762f",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -7419,7 +7419,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "853b5b81-9d58-4b23-be42-d91146244925",
+              "id": "2a0d5ce3-e773-4000-9a64-f90fe09ee782",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -7488,7 +7488,7 @@
       "description": "Lookup tables and enum values. Fetch once, cache aggressively — these change rarely.\n",
       "item": [
         {
-          "id": "8d5c1eea-4dc2-4f1b-afca-bcb328dc63a6",
+          "id": "f4667876-4a45-4d34-b18d-fcab4befb269",
           "name": "Get every reference table in one request",
           "request": {
             "name": "Get every reference table in one request",
@@ -7515,7 +7515,7 @@
           },
           "response": [
             {
-              "id": "75f10116-dbfb-4eb4-89da-7fb715da20fc",
+              "id": "63993ff1-794e-47be-8c82-12a4e6ffd427",
               "name": "Muscles, equipment, categories, flags, and joint regions.",
               "originalRequest": {
                 "url": {
@@ -7553,12 +7553,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"muscles\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"region\": \"<string>\",\n        \"muscleGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"region\": \"<string>\",\n        \"muscleGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"equipment\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"equipmentGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"equipmentGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"categories\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"category\": \"plyometrics\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"category\": \"cardio\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"exerciseFlags\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"jointRegions\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"regionGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"regionGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ]\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"muscles\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"region\": \"<string>\",\n        \"muscleGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"region\": \"<string>\",\n        \"muscleGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"equipment\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"equipmentGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"equipmentGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"categories\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"category\": \"mobility\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"category\": \"mobility\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"exerciseFlags\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"description\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ],\n    \"jointRegions\": [\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"regionGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"slug\": \"<string>\",\n        \"name\": \"<string>\",\n        \"regionGroup\": \"<string>\",\n        \"displayOrder\": \"<integer>\",\n        \"updatedAt\": \"<dateTime>\"\n      }\n    ]\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "212ed9df-0f67-4503-b079-732368e0e056",
+              "id": "e4f67e98-a02e-4791-ac8d-28a4a32afd6a",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -7601,7 +7601,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "97bb06f7-283c-44fe-9f88-d335e6c1d4a2",
+              "id": "51886745-f89c-43c5-b805-8831013e8875",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -7653,7 +7653,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e489e1d7-acdb-4d29-a8fd-a4cfea3e1241",
+              "id": "bdae6367-248f-4459-9d52-01e13c1442ce",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -7702,7 +7702,7 @@
           }
         },
         {
-          "id": "a411d951-2578-4aae-9a6e-92b49ada7d7f",
+          "id": "4d5c6c32-ea6f-4194-840f-1d973191fbef",
           "name": "List muscles",
           "request": {
             "name": "List muscles",
@@ -7729,7 +7729,7 @@
           },
           "response": [
             {
-              "id": "fb50cb34-ffe3-457b-93ad-1ee35ade031b",
+              "id": "6e37dcac-1cc8-4c21-aee0-faa6749ce916",
               "name": "Muscle references.",
               "originalRequest": {
                 "url": {
@@ -7772,7 +7772,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "25f2d8e4-689a-49a4-a86d-0192f9d65817",
+              "id": "d268b856-d23d-41b1-b11b-06c4637e5121",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -7815,7 +7815,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b40a9293-c526-44e5-bde8-db2e2587e47b",
+              "id": "6be8a3b2-c1b2-40fa-9968-618b51919a17",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -7867,7 +7867,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "575a1478-f6fe-4b0b-9452-6dee14bc3871",
+              "id": "5495a197-7458-41a6-ab2e-df207a63938d",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -7916,7 +7916,7 @@
           }
         },
         {
-          "id": "23028f0d-8956-4dc8-9121-b04c2f75d8e0",
+          "id": "1e805b73-b384-46a0-8211-fcd0cdfb3339",
           "name": "List equipment",
           "request": {
             "name": "List equipment",
@@ -7943,7 +7943,7 @@
           },
           "response": [
             {
-              "id": "ea16bad6-ca2b-42b5-974c-3b65ccb1fa8d",
+              "id": "25dd66e5-5353-4a6e-b6fa-0ce4638dea05",
               "name": "Equipment references.",
               "originalRequest": {
                 "url": {
@@ -7986,7 +7986,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f627bb14-970c-498b-81a9-2706b5440353",
+              "id": "a69669e9-aecd-4007-8cf1-e179414dd679",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -8029,7 +8029,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "89a1bf68-b2a6-4c11-b0a4-e7b96bc2841e",
+              "id": "86c43b55-46bd-44e2-a564-fe1d3e9c6f01",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -8081,7 +8081,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "09543c75-41c8-4a12-8bea-c2d8025dcdc3",
+              "id": "70954269-5d42-466c-9cbe-b111ff6a2028",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -8130,7 +8130,7 @@
           }
         },
         {
-          "id": "5452b34d-bdc8-46de-a968-ff74a3cff725",
+          "id": "6933c25b-1bea-4681-a9b1-d0115eba018a",
           "name": "List exercise categories",
           "request": {
             "name": "List exercise categories",
@@ -8157,7 +8157,7 @@
           },
           "response": [
             {
-              "id": "3b0b36a5-4122-4ae9-b3bd-2550736311b3",
+              "id": "1f5e8ad9-290a-4d6b-9297-2bbc1cbb4c8e",
               "name": "Category references.",
               "originalRequest": {
                 "url": {
@@ -8195,12 +8195,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"plyometrics\",\n      \"description\": \"<string>\",\n      \"displayOrder\": \"<integer>\",\n      \"updatedAt\": \"<dateTime>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"plyometrics\",\n      \"description\": \"<string>\",\n      \"displayOrder\": \"<integer>\",\n      \"updatedAt\": \"<dateTime>\"\n    }\n  ],\n  \"success\": true\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"flexibility\",\n      \"description\": \"<string>\",\n      \"displayOrder\": \"<integer>\",\n      \"updatedAt\": \"<dateTime>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"slug\": \"<string>\",\n      \"name\": \"<string>\",\n      \"category\": \"mobility\",\n      \"description\": \"<string>\",\n      \"displayOrder\": \"<integer>\",\n      \"updatedAt\": \"<dateTime>\"\n    }\n  ],\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "47726335-6641-42ba-969e-710e469c28dd",
+              "id": "4c059755-f35f-4787-a7b5-11519d37e7ca",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -8243,7 +8243,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3020a887-dc20-46d3-88a3-ab520ce0772f",
+              "id": "3a7d2cfa-bbde-487f-a562-ffbe49f2944d",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -8295,7 +8295,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d9beb837-e119-40ea-a319-5d38b4eaea02",
+              "id": "7c640cdf-7899-4c52-beb0-735f7bc28f89",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -8344,7 +8344,7 @@
           }
         },
         {
-          "id": "3c7aa1e3-c355-460b-820c-45f3d940483e",
+          "id": "1898d3d0-18d2-4f91-ba1c-22b921d4edfd",
           "name": "List exercise flags",
           "request": {
             "name": "List exercise flags",
@@ -8371,7 +8371,7 @@
           },
           "response": [
             {
-              "id": "28560c9c-3934-40f0-b422-9c4e5585f53d",
+              "id": "af1797e4-8727-4138-9358-91750cf534f1",
               "name": "Exercise flag references.",
               "originalRequest": {
                 "url": {
@@ -8414,7 +8414,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "283c0608-a686-42ff-87b3-9012a8157b28",
+              "id": "c668e16c-7ce9-45a1-b733-9fd90f49a9e5",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -8457,7 +8457,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8b6d49ca-40b1-42c2-bdb7-b9f7a14baf76",
+              "id": "c97cfbb1-a661-4f5b-a80b-66c9c8e49e62",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -8509,7 +8509,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "497bf6b5-fda0-4dd8-995b-3d84d1c3102f",
+              "id": "977aa146-f0b4-4f4c-9eaf-90c979154255",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -8558,7 +8558,7 @@
           }
         },
         {
-          "id": "4fef9541-7691-4b60-a40f-0651a740d378",
+          "id": "1995f913-92f2-4ebf-bf11-04b7f74a29b8",
           "name": "List joint regions",
           "request": {
             "name": "List joint regions",
@@ -8585,7 +8585,7 @@
           },
           "response": [
             {
-              "id": "4c1ed3cc-2e46-48ee-9039-8e4da4ea92f8",
+              "id": "3dd7e881-821a-4dbb-a2b3-4bf2f3d8830a",
               "name": "Joint region references.",
               "originalRequest": {
                 "url": {
@@ -8628,7 +8628,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6f696e93-212f-4cf3-b2b4-5760a3d6f5ea",
+              "id": "75a1ad07-8103-4f0e-ae79-a05235661a1c",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -8671,7 +8671,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a1f7bb03-5438-4bb0-a0e1-51611b8c74a4",
+              "id": "ea2c0ca4-993a-47e7-a2b1-af7a2352a34e",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -8723,7 +8723,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1ede39d4-be27-4a5a-8e56-8271fce64e7b",
+              "id": "8aa57d36-c404-43d6-8d08-3a2d6d316103",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -8778,7 +8778,7 @@
       "description": "Incremental sync for clients that cache the catalog locally. Returns only what changed, plus tombstones for records that were deleted or deprecated.\n",
       "item": [
         {
-          "id": "dda7e181-6f27-49fd-8dbf-39fa4538b6e7",
+          "id": "3c4d3ddb-ab55-4961-bd5a-2a8f9e6cd673",
           "name": "Get catalog version and sync limits",
           "request": {
             "name": "Get catalog version and sync limits",
@@ -8809,7 +8809,7 @@
           },
           "response": [
             {
-              "id": "723a771e-eca1-4623-bf33-8bb0853b409d",
+              "id": "b75b1f8a-4a81-4bda-880b-87faf0600f1b",
               "name": "Catalog version, latest timestamps, resources, and enums.",
               "originalRequest": {
                 "url": {
@@ -8848,12 +8848,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"catalogVersion\": \"<integer>\",\n    \"resources\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"endpoints\": {\n      \"key_0\": \"<string>\",\n      \"key_1\": \"<string>\"\n    },\n    \"enums\": {\n      \"key_0\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    \"pageSizeMax\": \"<integer>\",\n    \"latestExerciseUpdatedAt\": \"<dateTime>\",\n    \"latestChangeAt\": \"<dateTime>\"\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"catalogVersion\": \"<integer>\",\n    \"resources\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"endpoints\": {\n      \"key_0\": \"<string>\"\n    },\n    \"enums\": {\n      \"key_0\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"key_1\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"key_2\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    \"pageSizeMax\": \"<integer>\",\n    \"latestExerciseUpdatedAt\": \"<dateTime>\",\n    \"latestChangeAt\": \"<dateTime>\"\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1bd2558e-ac1a-4d08-a7b9-e70f62bb0f9e",
+              "id": "dd5dbef9-dbfc-4190-ae6e-6405f657b536",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -8897,7 +8897,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2a55af5d-8ef4-4294-9eb6-d27f4f17cd31",
+              "id": "093f2023-b198-47c3-aff9-ac454e8978c4",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -8950,7 +8950,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1a40d947-b309-4611-a2ab-98ce5fb7d90c",
+              "id": "f17070a5-7f55-4a1b-881d-ff936bc67fb4",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -9000,7 +9000,7 @@
           }
         },
         {
-          "id": "c76e832b-ac90-4176-b967-35118fdd8623",
+          "id": "d8d9f896-3646-449c-aa70-5a0d34c9b1ef",
           "name": "Sync exercises changed since a timestamp",
           "request": {
             "name": "Sync exercises changed since a timestamp",
@@ -9068,7 +9068,7 @@
           },
           "response": [
             {
-              "id": "cda6b96f-36ca-4214-b44b-9a2733558eab",
+              "id": "adaac50e-45df-423a-a76b-bdcd25079af8",
               "name": "Changed exercises, tombstones, and a cursor.",
               "originalRequest": {
                 "url": {
@@ -9144,12 +9144,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"exercises\": [\n      {\n        \"aliases\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"catalogVersion\": \"<integer>\",\n        \"contraindications\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"difficulty\": \"intermediate\",\n        \"equipment\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"flags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"id\": \"<uuid>\",\n        \"instructions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"isPremium\": \"<boolean>\",\n        \"jointRegions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"mechanics\": \"isolation\",\n        \"media\": [\n          {\n            \"type\": \"gif\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          },\n          {\n            \"type\": \"image\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          }\n        ],\n        \"movementPattern\": \"gait\",\n        \"name\": \"<string>\",\n        \"primaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"programming\": {\n          \"perSide\": \"<boolean>\",\n          \"defaultSets\": \"<integer>\",\n          \"defaultReps\": \"<string>\",\n          \"defaultRepsMin\": \"<integer>\",\n          \"defaultRepsMax\": \"<integer>\",\n          \"defaultDistanceMetersMin\": \"<integer>\",\n          \"defaultDistanceMetersMax\": \"<integer>\",\n          \"defaultDurationSeconds\": \"<integer>\",\n          \"defaultDurationMinutes\": \"<integer>\"\n        },\n        \"progressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"regressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"secondaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"slug\": \"<string>\",\n        \"stabilizerMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"status\": \"draft\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"tips\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"variations\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"category\": \"<string>\",\n        \"breathingCues\": \"<string>\",\n        \"forceType\": \"compound\",\n        \"position\": \"seated\",\n        \"planeOfMotion\": \"multi_planar\",\n        \"laterality\": \"bilateral\",\n        \"loadType\": \"assisted\",\n        \"skillType\": \"coordination\",\n        \"progressionRule\": {\n          \"model\": \"load_then_reps\",\n          \"loadStepKg\": \"<number>\",\n          \"loadStepLb\": \"<number>\",\n          \"durationStepSeconds\": \"<integer>\",\n          \"distanceStepMeters\": \"<number>\",\n          \"stallSessions\": \"<integer>\",\n          \"resetPercent\": \"<number>\",\n          \"note\": \"<string>\"\n        },\n        \"jointStress\": {\n          \"key_0\": \"moderate\"\n        },\n        \"gentlerSwaps\": {\n          \"key_0\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ],\n          \"key_1\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ]\n        },\n        \"trackingType\": \"weight_distance\",\n        \"optionalEquipment\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      },\n      {\n        \"aliases\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"catalogVersion\": \"<integer>\",\n        \"contraindications\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"difficulty\": \"beginner\",\n        \"equipment\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"flags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"id\": \"<uuid>\",\n        \"instructions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"isPremium\": \"<boolean>\",\n        \"jointRegions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"mechanics\": \"isolation\",\n        \"media\": [\n          {\n            \"type\": \"thumbnail\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          },\n          {\n            \"type\": \"thumbnail\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          }\n        ],\n        \"movementPattern\": \"gait\",\n        \"name\": \"<string>\",\n        \"primaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"programming\": {\n          \"perSide\": \"<boolean>\",\n          \"defaultSets\": \"<integer>\",\n          \"defaultReps\": \"<string>\",\n          \"defaultRepsMin\": \"<integer>\",\n          \"defaultRepsMax\": \"<integer>\",\n          \"defaultDistanceMetersMin\": \"<integer>\",\n          \"defaultDistanceMetersMax\": \"<integer>\",\n          \"defaultDurationSeconds\": \"<integer>\",\n          \"defaultDurationMinutes\": \"<integer>\"\n        },\n        \"progressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"regressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"secondaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"slug\": \"<string>\",\n        \"stabilizerMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"status\": \"active\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"tips\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"variations\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"category\": \"<string>\",\n        \"breathingCues\": \"<string>\",\n        \"forceType\": \"push\",\n        \"position\": \"seated\",\n        \"planeOfMotion\": \"multi_planar\",\n        \"laterality\": \"single_side\",\n        \"loadType\": \"machine\",\n        \"skillType\": \"balance\",\n        \"progressionRule\": {\n          \"model\": \"none\",\n          \"loadStepKg\": \"<number>\",\n          \"loadStepLb\": \"<number>\",\n          \"durationStepSeconds\": \"<integer>\",\n          \"distanceStepMeters\": \"<number>\",\n          \"stallSessions\": \"<integer>\",\n          \"resetPercent\": \"<number>\",\n          \"note\": \"<string>\"\n        },\n        \"jointStress\": {\n          \"key_0\": \"low\",\n          \"key_1\": \"low\",\n          \"key_2\": \"moderate\"\n        },\n        \"gentlerSwaps\": {\n          \"key_0\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ]\n        },\n        \"trackingType\": \"distance_duration\",\n        \"optionalEquipment\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    ],\n    \"tombstones\": [\n      {\n        \"exerciseId\": \"<uuid>\",\n        \"changeType\": \"deprecated\",\n        \"changedAt\": \"<dateTime>\",\n        \"catalogVersion\": \"<integer>\"\n      },\n      {\n        \"exerciseId\": \"<uuid>\",\n        \"changeType\": \"deleted\",\n        \"changedAt\": \"<dateTime>\",\n        \"catalogVersion\": \"<integer>\"\n      }\n    ],\n    \"latestChangeAt\": \"<dateTime>\"\n  },\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"hasMore\": \"<boolean>\",\n    \"nextCursor\": \"<string>\"\n  },\n  \"success\": true\n}",
+              "body": "{\n  \"data\": {\n    \"exercises\": [\n      {\n        \"aliases\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"catalogVersion\": \"<integer>\",\n        \"contraindications\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"difficulty\": \"beginner\",\n        \"equipment\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"flags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"id\": \"<uuid>\",\n        \"instructions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"isPremium\": \"<boolean>\",\n        \"jointRegions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"mechanics\": \"compound\",\n        \"media\": [\n          {\n            \"type\": \"video\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          },\n          {\n            \"type\": \"gif\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          }\n        ],\n        \"movementPattern\": \"push\",\n        \"name\": \"<string>\",\n        \"primaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"programming\": {\n          \"perSide\": \"<boolean>\",\n          \"defaultSets\": \"<integer>\",\n          \"defaultReps\": \"<string>\",\n          \"defaultRepsMin\": \"<integer>\",\n          \"defaultRepsMax\": \"<integer>\",\n          \"defaultDistanceMetersMin\": \"<integer>\",\n          \"defaultDistanceMetersMax\": \"<integer>\",\n          \"defaultDurationSeconds\": \"<integer>\",\n          \"defaultDurationMinutes\": \"<integer>\"\n        },\n        \"progressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"regressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"secondaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"slug\": \"<string>\",\n        \"stabilizerMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"status\": \"deprecated\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"tips\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"variations\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"category\": \"<string>\",\n        \"breathingCues\": \"<string>\",\n        \"forceType\": \"pull\",\n        \"position\": \"kneeling\",\n        \"planeOfMotion\": \"multi_planar\",\n        \"laterality\": \"single_side\",\n        \"loadType\": \"bodyweight\",\n        \"skillType\": \"power\",\n        \"progressionRule\": {\n          \"model\": \"duration\",\n          \"loadStepKg\": \"<number>\",\n          \"loadStepLb\": \"<number>\",\n          \"durationStepSeconds\": \"<integer>\",\n          \"distanceStepMeters\": \"<number>\",\n          \"stallSessions\": \"<integer>\",\n          \"resetPercent\": \"<number>\",\n          \"note\": \"<string>\"\n        },\n        \"jointStress\": {\n          \"key_0\": \"low\"\n        },\n        \"gentlerSwaps\": {\n          \"key_0\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ],\n          \"key_1\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ],\n          \"key_2\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ]\n        },\n        \"trackingType\": \"weight_duration\",\n        \"optionalEquipment\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      },\n      {\n        \"aliases\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"catalogVersion\": \"<integer>\",\n        \"contraindications\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"difficulty\": \"intermediate\",\n        \"equipment\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"flags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"id\": \"<uuid>\",\n        \"instructions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"isPremium\": \"<boolean>\",\n        \"jointRegions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"mechanics\": \"isolation\",\n        \"media\": [\n          {\n            \"type\": \"video\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          },\n          {\n            \"type\": \"thumbnail\",\n            \"url\": \"<uri>\",\n            \"isPrimary\": \"<boolean>\",\n            \"sortOrder\": \"<integer>\",\n            \"thumbnailUrl\": \"<uri>\",\n            \"angle\": \"<string>\",\n            \"caption\": \"<string>\",\n            \"width\": \"<integer>\",\n            \"height\": \"<integer>\",\n            \"durationSeconds\": \"<integer>\"\n          }\n        ],\n        \"movementPattern\": \"hinge\",\n        \"name\": \"<string>\",\n        \"primaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"programming\": {\n          \"perSide\": \"<boolean>\",\n          \"defaultSets\": \"<integer>\",\n          \"defaultReps\": \"<string>\",\n          \"defaultRepsMin\": \"<integer>\",\n          \"defaultRepsMax\": \"<integer>\",\n          \"defaultDistanceMetersMin\": \"<integer>\",\n          \"defaultDistanceMetersMax\": \"<integer>\",\n          \"defaultDurationSeconds\": \"<integer>\",\n          \"defaultDurationMinutes\": \"<integer>\"\n        },\n        \"progressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"regressions\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"secondaryMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"slug\": \"<string>\",\n        \"stabilizerMuscles\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"status\": \"draft\",\n        \"tags\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"tips\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"updatedAt\": \"<dateTime>\",\n        \"variations\": [\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          },\n          {\n            \"id\": \"<uuid>\",\n            \"slug\": \"<string>\"\n          }\n        ],\n        \"category\": \"<string>\",\n        \"breathingCues\": \"<string>\",\n        \"forceType\": \"pull\",\n        \"position\": \"lying\",\n        \"planeOfMotion\": \"multi_planar\",\n        \"laterality\": \"single_side\",\n        \"loadType\": \"bodyweight\",\n        \"skillType\": \"coordination\",\n        \"progressionRule\": {\n          \"model\": \"reps\",\n          \"loadStepKg\": \"<number>\",\n          \"loadStepLb\": \"<number>\",\n          \"durationStepSeconds\": \"<integer>\",\n          \"distanceStepMeters\": \"<number>\",\n          \"stallSessions\": \"<integer>\",\n          \"resetPercent\": \"<number>\",\n          \"note\": \"<string>\"\n        },\n        \"jointStress\": {\n          \"key_0\": \"moderate\",\n          \"key_1\": \"none\",\n          \"key_2\": \"high\"\n        },\n        \"gentlerSwaps\": {\n          \"key_0\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ],\n          \"key_1\": [\n            {\n              \"id\": \"<uuid>\",\n              \"slug\": \"<string>\"\n            }\n          ]\n        },\n        \"trackingType\": \"weight_distance\",\n        \"optionalEquipment\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    ],\n    \"tombstones\": [\n      {\n        \"exerciseId\": \"<uuid>\",\n        \"changeType\": \"deprecated\",\n        \"changedAt\": \"<dateTime>\",\n        \"catalogVersion\": \"<integer>\"\n      },\n      {\n        \"exerciseId\": \"<uuid>\",\n        \"changeType\": \"deprecated\",\n        \"changedAt\": \"<dateTime>\",\n        \"catalogVersion\": \"<integer>\"\n      }\n    ],\n    \"latestChangeAt\": \"<dateTime>\"\n  },\n  \"pagination\": {\n    \"limit\": \"<integer>\",\n    \"hasMore\": \"<boolean>\",\n    \"nextCursor\": \"<string>\"\n  },\n  \"success\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "4d922712-f95f-43ff-b387-372790af1e1e",
+              "id": "4190e536-ae24-40e3-9fde-08ba09339b6c",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -9230,7 +9230,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "068c5b85-576f-4336-8777-08f8593fba76",
+              "id": "2521c824-d983-43b6-a0ec-525b962eb350",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -9311,7 +9311,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "83f977b9-d2c7-4896-9806-ced8cf7ad6ac",
+              "id": "d6f9e7e6-9601-4e1a-85d9-2b7688eb150b",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -9401,7 +9401,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ed165d41-22cc-4cb6-b018-59fcfcb2f109",
+              "id": "26073b19-d61e-4c48-a771-c6396f523f74",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -9494,7 +9494,7 @@
       "description": "Subscription checkout. Tier changes arrive by webhook.",
       "item": [
         {
-          "id": "e23a2f05-6492-4a05-9658-fb34041187ad",
+          "id": "aefbdfbf-5bff-45db-a72b-e2ec79f5dcda",
           "name": "Create a checkout for a paid tier",
           "request": {
             "name": "Create a checkout for a paid tier",
@@ -9526,7 +9526,7 @@
             "method": "POST",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tier\": \"pro\"\n}",
+              "raw": "{\n  \"tier\": \"enterprise\"\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -9554,7 +9554,7 @@
           },
           "response": [
             {
-              "id": "327ee41e-bd1a-42cf-b439-6b21ce26e16a",
+              "id": "19cd3ec2-0769-4f13-8a06-94c19b510d25",
               "name": "Checkout created.",
               "originalRequest": {
                 "url": {
@@ -9589,7 +9589,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"tier\": \"pro\"\n}",
+                  "raw": "{\n  \"tier\": \"enterprise\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9620,7 +9620,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b0d2ee4f-dbc9-4d22-b205-6e3bad791ca4",
+              "id": "5c61725e-6668-4189-9d6d-1b08e69524c0",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -9655,7 +9655,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"tier\": \"pro\"\n}",
+                  "raw": "{\n  \"tier\": \"enterprise\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9677,7 +9677,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "65d33396-cbf5-4d95-80e1-a5cfe663407c",
+              "id": "26106e82-4c2c-4662-bb7d-66996e2ab41e",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -9712,7 +9712,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"tier\": \"pro\"\n}",
+                  "raw": "{\n  \"tier\": \"enterprise\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9734,7 +9734,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "eb09e5a8-cc34-4901-bb0d-612a85dd8e33",
+              "id": "05c3bf5c-98af-4374-8679-5a1972f50795",
               "name": "The daily quota for this API key is exhausted.",
               "originalRequest": {
                 "url": {
@@ -9769,7 +9769,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"tier\": \"pro\"\n}",
+                  "raw": "{\n  \"tier\": \"enterprise\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9800,7 +9800,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c412b732-3488-48b2-8e57-720672db2615",
+              "id": "15b8b50d-d2fb-490b-b9c5-b3cd4d424693",
               "name": "An upstream dependency failed or timed out.",
               "originalRequest": {
                 "url": {
@@ -9835,7 +9835,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"tier\": \"pro\"\n}",
+                  "raw": "{\n  \"tier\": \"enterprise\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9869,7 +9869,7 @@
       "description": "Called by the billing provider, not by you. Authenticated with an HMAC signature rather than an API key.\n",
       "item": [
         {
-          "id": "504e4022-40de-4cd1-8146-9065f3c5e44c",
+          "id": "4b9d224d-45c6-427b-9869-57feb8ddcfd8",
           "name": "Receive a Lemon Squeezy subscription event",
           "request": {
             "name": "Receive a Lemon Squeezy subscription event",
@@ -9910,7 +9910,7 @@
             "method": "POST",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"cancelled\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
+              "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"on_trial\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -9922,7 +9922,7 @@
           },
           "response": [
             {
-              "id": "f53cf433-b087-46a2-8ce0-82c3125d2c3b",
+              "id": "59ac606b-780b-446a-9aef-65d460daa7c0",
               "name": "Delivery accepted. Acknowledged even when not applied.",
               "originalRequest": {
                 "url": {
@@ -9966,7 +9966,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"cancelled\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
+                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"on_trial\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -9988,7 +9988,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e153a219-c6f4-4504-8190-56ab1c36a602",
+              "id": "2859f88f-7be6-4a87-9fe9-7c23b2cb33d3",
               "name": "The request was malformed or failed validation.",
               "originalRequest": {
                 "url": {
@@ -10032,7 +10032,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"cancelled\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
+                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"on_trial\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -10054,7 +10054,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a23d76f5-b349-48ea-9571-95f018e68261",
+              "id": "a3488505-dea4-455a-9673-0ffb02c069a6",
               "name": "The API key is missing, malformed, revoked, or expired.",
               "originalRequest": {
                 "url": {
@@ -10098,7 +10098,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"cancelled\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
+                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"on_trial\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -10120,7 +10120,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a4380e1d-98a4-4553-8c30-a43843768d55",
+              "id": "892cee48-ed94-40ea-8611-2b6f1b1cc155",
               "name": "An unexpected error. `detail` is always a generic message; internals are never exposed.",
               "originalRequest": {
                 "url": {
@@ -10164,7 +10164,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"cancelled\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
+                  "raw": "{\n  \"meta\": {\n    \"event_name\": \"<string>\",\n    \"custom_data\": {\n      \"user_id\": \"<uuid>\"\n    }\n  },\n  \"data\": {\n    \"id\": \"<string>\",\n    \"attributes\": {\n      \"status\": \"on_trial\",\n      \"variant_id\": \"<string>\",\n      \"customer_id\": \"<string>\",\n      \"renews_at\": \"<dateTime>\",\n      \"ends_at\": \"<dateTime>\"\n    }\n  }\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -10228,7 +10228,7 @@
     }
   ],
   "info": {
-    "_postman_id": "8f2870de-0d94-4965-ac8a-540e9a621c2f",
+    "_postman_id": "6ad5ca60-79fe-494b-bf19-b7b22d13c05f",
     "name": "ExerciseDB API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {

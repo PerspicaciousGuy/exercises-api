@@ -1,6 +1,6 @@
 # Database Schema Review
 
-This document summarizes the Supabase/PostgreSQL migrations in `supabase/migrations/`. Migrations `001` through `018` are all applied to the hosted Supabase project (confirmed against its migration list on 2026-11-12).
+This document summarizes the Supabase/PostgreSQL migrations in `supabase/migrations/`. Migrations `001` through `019` are all applied to the hosted Supabase project (confirmed against its migration list on 2026-11-15).
 
 ## Migration Files
 
@@ -24,6 +24,7 @@ This document summarizes the Supabase/PostgreSQL migrations in `supabase/migrati
 | `supabase/migrations/016_tracking_optional_equipment_search_keys.sql` | Adds the `tracking_type` enum and column, `exercise_optional_equipment`, and the generated `search_name` / `search_alias` columns. |
 | `supabase/migrations/017_progression_rule.sql`                        | Adds the `progression_rule` jsonb column (exported as `progressionRule`), checked to be an object.                                 |
 | `supabase/migrations/018_joint_stress.sql`                            | Adds the `joint_stress` and `gentler_swaps` jsonb columns (exported as `jointStress`, `gentlerSwaps`), each checked to be an object. |
+| `supabase/migrations/019_relation_sort_order.sql`                     | Adds a nullable `sort_order` to the variation, progression and regression link tables; progressions and regressions are ordered, first = the suggested next step. |
 
 ## Scope Decisions
 
@@ -54,7 +55,7 @@ Before applying to Supabase:
 
 Hosted Supabase application status:
 
-- Migrations `001` through `018` have been applied to `https://yfdxihexqcsccoxhgxgm.supabase.co`; the hosted migration list matches the files here.
+- Migrations `001` through `019` have been applied to `https://yfdxihexqcsccoxhgxgm.supabase.co`; the hosted migration list matches the files here.
 - The migrations define 23 public tables, all with RLS enabled, and the hosted project has exactly 23.
 - The remaining security advisor warning is `citext` installed in `public`; moving it needs a separate migration decision because `api_users.email` currently uses that type.
 

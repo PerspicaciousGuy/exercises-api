@@ -430,6 +430,55 @@ describe('createExerciseRepository', () => {
     ]);
   });
 
+  it('returns progressions in curated order, not A-Z', async () => {
+    const client = {
+      select: vi.fn(async (table) => {
+        if (table === 'exercise_progressions') {
+          return [
+            { progression_id: 'p-clapping', sort_order: 1 },
+            { progression_id: 'p-weighted', sort_order: 0 },
+            { progression_id: 'p-unordered', sort_order: null }
+          ];
+        }
+
+        // The summary query itself answers A-Z by name.
+        return [
+          createExerciseSummaryRow({
+            id: 'p-clapping',
+            slug: 'clapping-pull-up',
+            name: 'Clapping Pull-up'
+          }),
+          createExerciseSummaryRow({
+            id: 'p-unordered',
+            slug: 'l-sit-pull-up',
+            name: 'L-Sit Pull-up'
+          }),
+          createExerciseSummaryRow({
+            id: 'p-weighted',
+            slug: 'weighted-pull-up',
+            name: 'Weighted Pull-up'
+          })
+        ];
+      })
+    };
+    const repository = createExerciseRepository({ client });
+
+    const relations = await repository.listExerciseRelations({
+      exerciseId: 'exercise-1',
+      relationType: 'progressions'
+    });
+
+    expect(client.select).toHaveBeenCalledWith('exercise_progressions', {
+      columns: 'progression_id,sort_order',
+      filters: { exercise_id: 'eq.exercise-1' }
+    });
+    expect(relations.map((item) => item.slug)).toEqual([
+      'weighted-pull-up',
+      'clapping-pull-up',
+      'l-sit-pull-up'
+    ]);
+  });
+
   it('returns null for a malformed id without querying the client', async () => {
     const client = { select: vi.fn() };
     const repository = createExerciseRepository({ client });

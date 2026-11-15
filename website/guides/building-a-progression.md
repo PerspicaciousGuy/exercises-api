@@ -99,7 +99,11 @@ curl 'https://api.harshitbishnoi.dev/exercises/{id}/regressions' -H "x-api-key: 
 
 :::
 
-Both return summary lists. An empty list means the exercise is at the top (no
+Both return summary lists, **ordered: the first entry is the suggested next step**
+(the smallest step up or down, preferring the same equipment), so a "what's next"
+feature can simply take the first one. `progressions` and `regressions` on a full
+exercise record are in the same order. `variations` are an unordered set, A to Z by
+slug. An empty list means the exercise is at the top (no
 progressions) or bottom (no regressions) of its ladder, or isn't on a ladder at
 all — see [the graph concepts](/concepts/relationship-graph) for why empty is
 honest.

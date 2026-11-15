@@ -46,7 +46,8 @@ export function buildExerciseImportPlan({
         exercise,
         exercise.progressionSlugs,
         lookups,
-        'progression_id'
+        'progression_id',
+        { ordered: true }
       )
     ),
     regressions: flatMap(exercises, (exercise) =>
@@ -54,7 +55,8 @@ export function buildExerciseImportPlan({
         exercise,
         exercise.regressionSlugs,
         lookups,
-        'regression_id'
+        'regression_id',
+        { ordered: true }
       )
     ),
     media: flatMap(exercises, (exercise) => mapMediaRows(exercise, lookups)),
@@ -205,20 +207,30 @@ function mapEquipmentRows(exercise, equipmentSlugs, lookups) {
   }));
 }
 
-function mapRelatedExerciseRows(exercise, relatedSlugs, lookups, relatedKey) {
+// `ordered` links (progressions, regressions) keep the fixture's array order as
+// `sort_order`: the first slug is the suggested next step. Unordered links
+// (variations) write no sort_order, so a re-seed never touches it.
+function mapRelatedExerciseRows(
+  exercise,
+  relatedSlugs,
+  lookups,
+  relatedKey,
+  { ordered = false } = {}
+) {
   const exerciseId = requiredLookup(
     lookups.exerciseIdsBySlug,
     exercise.slug,
     'exercise'
   );
 
-  return relatedSlugs.map((relatedSlug) => ({
+  return relatedSlugs.map((relatedSlug, index) => ({
     exercise_id: exerciseId,
     [relatedKey]: requiredLookup(
       lookups.exerciseIdsBySlug,
       relatedSlug,
       'exercise'
-    )
+    ),
+    ...(ordered ? { sort_order: index } : {})
   }));
 }
 

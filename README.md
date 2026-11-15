@@ -222,6 +222,8 @@ Every sync and detail record is the full exercise: the text fields plus
 it is required to perform the exercise), `optionalEquipment` (alternatives and
 add-ons it can use), `trackingType` (which inputs a logged set takes), `aliases`,
 `variations` / `progressions` / `regressions` as `{ id, slug }`, and `media`.
+`progressions` and `regressions` are ordered, first = the suggested next step
+(smallest step, same equipment preferred); `variations` are A to Z.
 `programming` carries structured defaults next to the original text:
 `defaultRepsMin`, `defaultRepsMax`, `perSide`, `defaultDistanceMetersMin`/`Max`
 and `defaultDurationSeconds` (on every timed and cardio exercise).
