@@ -20,14 +20,15 @@ Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and v
 
 ## Last Action
 
-**Database readiness check and monitor (not pushed).** `GET /health/ready` reads
-one `categories` row (answer cached 30 s, 5 s timeout) and returns a `503`
-`DATABASE_UNAVAILABLE` problem when it cannot. `/health` is unchanged and stays
-Render's health check. `.github/workflows/readiness-monitor.yml` calls the
-production route hourly with no secrets. It starts only once this is on `main`.
-It should lower the risk of an inactivity pause but cannot guarantee it; limits
-are in `docs/deployment.md`, "Health checks and monitoring". Verified locally
-against a fake database, never against hosted Supabase or Render.
+**Database readiness check and monitor (live 2026-11-30, pushed as `2c2eaa6`).**
+`GET /health/ready` reads one `categories` row (answer cached 30 s, 5 s timeout)
+and returns a `503` `DATABASE_UNAVAILABLE` problem when it cannot. `/health` is
+unchanged and stays Render's health check.
+`.github/workflows/readiness-monitor.yml` calls the production route hourly with
+no secrets. It should lower the risk of an inactivity pause but cannot guarantee
+it; limits are in `docs/deployment.md`, "Health checks and monitoring". After the
+deploy the live route answered `200` and a manual monitor run passed. The failing
+cases were verified only locally, against a fake database.
 
 Also fixed: a non-JSON Supabase error body (an HTML page, say) was read twice, which
 lost the HTTP status, so a GET refused with it was retried as a network failure and a
