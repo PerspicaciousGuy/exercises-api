@@ -130,16 +130,78 @@ dashboard's final origin exactly, scheme included.
 
 ---
 
-## Health checks
+## Health checks and monitoring
 
-`GET /health` is a **liveness** check. It returns `200` without authentication
-and touches no external service, deliberately: a Supabase outage must not make
-Render restart an otherwise healthy instance.
+| Route               | Question it answers            | Used by                | If the database is down |
+| ------------------- | ------------------------------ | ---------------------- | ----------------------- |
+| `GET /health`       | Is the process serving?        | Render, Docker         | `200`                   |
+| `GET /health/ready` | Can the API read its database? | The monitor, operators | `503`                   |
 
-There is **no readiness endpoint**. Nothing verifies database connectivity before
-an instance receives traffic. If a deploy starts before Supabase is reachable,
-the first requests `500` — each retried three times first. `GET /health/ready`
-running one trivial query would close this.
+Neither needs a key.
+
+### Keep Render's Health Check Path on `/health`
+
+`/health` touches no external service, deliberately. Render stops routing to an
+instance whose health check keeps failing, restarts it after 60 seconds, and
+cancels a deploy that does not pass within 15 minutes
+([Render docs](https://render.com/docs/health-checks)). Pointed at
+`/health/ready`, a database outage would stop all traffic to the service,
+restart it repeatedly without fixing anything, and block deploys.
+
+### What `/health/ready` does
+
+It reads one row of `categories` through the reference repository.
+
+- The answer, good or bad, is reused for 30 seconds, so the route costs at most
+  one check per 30 seconds per instance however often it is called.
+- A read that takes longer than 5 seconds counts as a failure.
+- A failure is a `503` problem with `code: DATABASE_UNAVAILABLE` and
+  `Retry-After: 30`. The cause is logged as `database readiness check failed`.
+
+### The scheduled monitor
+
+[`.github/workflows/readiness-monitor.yml`](../.github/workflows/readiness-monitor.yml)
+calls the production `/health/ready` every hour. It holds no secrets. A run fails
+only when three attempts, 60 seconds apart, all miss a `200` with
+`"status":"ready"`, so it also fails when the API itself is down.
+
+GitHub notifies the person who created the workflow, or who last changed its
+schedule or re-enabled it
+([GitHub docs](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)).
+Turn Actions notifications on in that account's settings, or a failure shows only
+in the Actions tab. To run it by hand:
+
+```bash
+gh workflow run readiness-monitor.yml
+```
+
+### What it does not prevent
+
+Supabase pauses a Free Plan project that has low database activity over 7 days.
+Its guide says a few user requests to the database each day is typically enough
+to avoid that
+([Project Pausing](https://supabase.com/docs/guides/platform/free-project-pausing),
+read 2026-11-30). The monitor adds about 24 small reads a day, which should lower
+the risk of a pause. Its limits:
+
+- **No guarantee.** The guide does not say whether automated requests count, or
+  exactly how many are enough. Only a paid plan is never paused. Supabase emails
+  a warning about a week before a pause: still act on it.
+- **No restore.** A paused project has to be resumed by hand in the Supabase
+  dashboard, which is possible for up to 1 year after the pause.
+- **The monitor can stop.** GitHub disables scheduled workflows in a public
+  repository after 60 days without repository activity, and can delay or drop
+  scheduled runs under load
+  ([GitHub docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)).
+  Once it is disabled, both the alert and the activity end. Re-enable it in the
+  Actions tab.
+- **Slow to notice.** An outage can last an hour or more before a run fails.
+- **Narrow.** One table read says nothing about writes, API key checks, quotas,
+  whether the data is correct, or the docs and dashboard sites.
+
+On Render's free tier each run also wakes an idle instance, which then stays up
+for 15 minutes: up to about 180 of the 750 free instance hours a workspace gets
+each month ([Render docs](https://render.com/docs/free)).
 
 ---
 
@@ -161,6 +223,9 @@ running one trivial query would close this.
 
 4. **Regenerate the Postman collection** if the spec changed:
    `npm run postman:generate`.
+
+5. **Run the readiness monitor once** from the Actions tab, and check that the
+   account it notifies has Actions notifications on.
 
 ---
 

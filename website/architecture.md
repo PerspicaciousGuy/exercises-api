@@ -120,8 +120,9 @@ implementable for this provider.
 - **No per-IP rate limiting.** Quotas are per API key and daily, because this is
   a metered developer API where every caller is identified. A per-IP window would
   make one company behind one NAT share a quota.
-- **No readiness probe.** `/health` is liveness only, and touches no external
-  service, so a database outage cannot trigger a restart loop.
+- **No database check in the platform health check.** `/health` is liveness only,
+  and touches no external service, so a database outage cannot trigger a restart
+  loop. `/health/ready` reads the database, for monitoring.
 - **No job queue.** Webhooks are processed synchronously — one database update.
 - **No circuit breaker.** Database calls retry three times with backoff.
 

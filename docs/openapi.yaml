@@ -47,7 +47,7 @@ security:
 
 tags:
   - name: Health
-    description: Liveness checks. No authentication required.
+    description: Liveness and readiness checks. No authentication required.
   - name: Auth
     description: >
       Developer accounts and API keys. Registration and login are public;
@@ -79,6 +79,9 @@ paths:
   /health:
     get:
       summary: Check API health
+      description: >
+        Liveness only: it does not read the database, so it can answer `200`
+        while data endpoints fail. Use `/health/ready` to check the database.
       operationId: getHealth
       tags: [Health]
       security: []
@@ -89,6 +92,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
+
+  /health/ready:
+    get:
+      summary: Check that the database is reachable
+      description: >
+        Reads one row from the database. The answer is reused for 30 seconds,
+        so it can lag a change by that long. A read that takes longer than
+        5 seconds counts as unreachable.
+      operationId: getReadiness
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: The API can read its database.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+        '503':
+          description: >
+            `DATABASE_UNAVAILABLE`: the database could not be read. `detail` is
+            generic; the cause is in the server log.
+          headers:
+            Retry-After:
+              description: Seconds to wait before checking again.
+              schema: { type: integer, example: 30 }
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
 
   /auth/register:
     post:
@@ -1871,6 +1904,19 @@ components:
                 service: { type: string, example: exercisedb-api }
                 version: { type: string, example: 0.1.0 }
                 environment: { type: string, example: development }
+
+    ReadinessResponse:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          required: [data]
+          properties:
+            data:
+              type: object
+              required: [status, database]
+              properties:
+                status: { type: string, enum: [ready] }
+                database: { type: string, enum: [reachable] }
 
     AuthSessionResponse:
       allOf:

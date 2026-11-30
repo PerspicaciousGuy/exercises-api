@@ -20,6 +20,9 @@ export function createLazyDefaultReferenceRepository() {
   }
 
   return {
+    ping() {
+      return getRepository().ping();
+    },
     getMetadata() {
       return getRepository().getMetadata();
     },
@@ -43,6 +46,14 @@ export function createLazyDefaultReferenceRepository() {
 
 export function createReferenceRepository({ client }) {
   return {
+    /** The cheapest real read: it resolves only if the database answers. */
+    async ping() {
+      await client.select('categories', {
+        columns: 'id',
+        filters: { limit: 1 }
+      });
+    },
+
     async getMetadata() {
       const [muscles, equipment, categories, exerciseFlags, jointRegions] =
         await Promise.all([

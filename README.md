@@ -65,6 +65,15 @@ Expected response:
 }
 ```
 
+`/health` does not read the database. This does, and answers `503` when it cannot:
+
+```bash
+curl http://localhost:3000/health/ready
+```
+
+In production an hourly [GitHub Actions monitor](.github/workflows/readiness-monitor.yml)
+calls it. See [docs/deployment.md](docs/deployment.md#health-checks-and-monitoring).
+
 Register a developer account and get the first API key:
 
 ```bash

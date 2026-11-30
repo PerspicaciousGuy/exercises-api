@@ -28,6 +28,7 @@ import { createWebhooksRouter } from './routes/webhooks.js';
 import { createAuthService } from './services/authService.js';
 import { createBillingService } from './services/billingService.js';
 import { createExerciseService } from './services/exerciseService.js';
+import { createReadinessService } from './services/readinessService.js';
 import { createReferenceService } from './services/referenceService.js';
 import { createSessionService } from './services/sessionService.js';
 import { createSyncService } from './services/syncService.js';
@@ -47,6 +48,7 @@ export function createApp({
   authService = createAuthService({ authRepository }),
   billingService = createBillingService({ billingRepository, billingProvider }),
   exerciseService = createExerciseService({ exerciseRepository }),
+  readinessService = createReadinessService({ referenceRepository }),
   referenceService = createReferenceService({ referenceRepository }),
   sessionService = createSessionService({ sessionRepository, authRepository }),
   syncService = createSyncService({ syncRepository }),
@@ -81,7 +83,7 @@ export function createApp({
 
   app.use(express.json());
 
-  app.use(createHealthRouter());
+  app.use(createHealthRouter({ readinessService }));
   // The one catalog read that needs no key: capped, slim and rate limited so it
   // can feed the docs site's search box without exposing the catalog.
   app.use(createPublicSearchRouter({ exerciseService }));

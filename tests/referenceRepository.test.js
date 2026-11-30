@@ -3,6 +3,19 @@ import { describe, expect, it, vi } from 'vitest';
 import { createReferenceRepository } from '../src/repositories/referenceRepository.js';
 
 describe('createReferenceRepository', () => {
+  it('pings the database with a one-row read', async () => {
+    const client = { select: vi.fn(async () => [{ id: 1 }]) };
+    const repository = createReferenceRepository({ client });
+
+    await repository.ping();
+
+    expect(client.select).toHaveBeenCalledTimes(1);
+    expect(client.select).toHaveBeenCalledWith('categories', {
+      columns: 'id',
+      filters: { limit: 1 }
+    });
+  });
+
   it('lists muscles with API field names', async () => {
     const client = {
       select: vi.fn(async () => [

@@ -1,0 +1,58 @@
+name: Readiness monitor
+
+# Calls the live API's readiness check, which reads the database. A failed run
+# means data endpoints are probably failing. What this does and does not prevent
+# is in docs/deployment.md, under "Health checks and monitoring".
+
+on:
+  schedule:
+    # Hourly, off the hour: GitHub delays, and can drop, runs under load.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+# One public URL: no checkout, no secrets, no token permissions.
+permissions: {}
+
+concurrency:
+  group: readiness-monitor
+
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check that the API can read its database
+        env:
+          READY_URL: https://api.harshitbishnoi.dev/health/ready
+          ATTEMPTS: 3
+          # Longer than the API reuses an answer, so each retry reads afresh.
+          RETRY_DELAY_SECONDS: 60
+          # Long enough for an idle Render instance to start.
+          REQUEST_TIMEOUT_SECONDS: 120
+        run: |
+          body=$(mktemp)
+
+          for attempt in $(seq 1 "$ATTEMPTS"); do
+            : > "$body"
+            status=$(curl --silent --show-error \
+              --max-time "$REQUEST_TIMEOUT_SECONDS" \
+              --output "$body" --write-out '%{http_code}' \
+              "$READY_URL") || true
+
+            # The body is checked too: a host's holding page can answer 200.
+            if [ "$status" = "200" ] && grep -q '"status":"ready"' "$body"; then
+              echo "Ready on attempt $attempt."
+              exit 0
+            fi
+
+            echo "Attempt $attempt of $ATTEMPTS: HTTP $status"
+            head -c 500 "$body"
+            echo
+
+            if [ "$attempt" -lt "$ATTEMPTS" ]; then
+              sleep "$RETRY_DELAY_SECONDS"
+            fi
+          done
+
+          echo "::error title=API not ready::$READY_URL last answered HTTP $status. Check the API on Render and the Supabase project status."
+          exit 1
