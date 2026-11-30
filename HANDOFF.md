@@ -14,7 +14,7 @@ Error responses now follow RFC 9457 (`application/problem+json`) across every er
 
 Phase 6 provider-neutral billing is implemented with Lemon Squeezy as the first provider: checkout creation, signature-verified webhook ingestion, idempotent delivery handling, tier upgrades on subscription activation, and immediate downgrade to `free` on cancellation, expiry, pause, or payment failure.
 
-Lint is clean. `vitest run` has 301 tests in 43 files and all pass (the catalog tests need the untracked `data/exercises/`, so 12 fail in a fresh clone or worktree). `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
+Lint is clean. `vitest run` has 304 tests in 43 files and all pass (the catalog tests need the untracked `data/exercises/`, so 12 fail in a fresh clone or worktree). `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
 
 Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and verified: six billing columns on `api_users`, both new enums, and `billing_webhook_events` with RLS enabled and a service-role policy. The security advisor reports no new findings.
 
@@ -28,6 +28,10 @@ production route hourly with no secrets. It starts only once this is on `main`.
 It should lower the risk of an inactivity pause but cannot guarantee it; limits
 are in `docs/deployment.md`, "Health checks and monitoring". Verified locally
 against a fake database, never against hosted Supabase or Render.
+
+Also fixed: a non-JSON Supabase error body (an HTML page, say) was read twice, which
+lost the HTTP status, so a GET refused with it was retried as a network failure and a
+`429` on a write was not retried. `readErrorPayload` now reads the text once.
 
 Earlier:
 
@@ -1398,7 +1402,6 @@ Phase 7 developer experience docs.
 - The `Dockerfile` has never been built: Docker is not installed in this environment. Build it once before relying on it. The `wget`-based `HEALTHCHECK` assumes busybox, which `node:20-alpine` provides.
 - The readiness monitor does not guarantee against a Supabase inactivity pause, cannot restore a paused project, and GitHub disables it after 60 days without repository activity.
 - The Postman collection has not been regenerated for `GET /health/ready`.
-- A non-JSON Supabase error body loses its status: `readErrorPayload` in `src/supabase/restClient.js` reads the body twice, so the error is retried as a network failure.
 - The session cookie's `SameSite=Lax` makes the dashboard and API domains a deployment-time constraint, not a runtime setting. They must share a registrable domain. Recorded prominently in `docs/deployment.md`.
 - Retries are bounded at three attempts with no circuit breaker. If Supabase is down rather than flaky, every request pays three attempts plus backoff before failing, which under load turns a database outage into thread exhaustion. A circuit breaker is the next step if this ever matters.
 - `insert` still fails outright on a network error, by design — it cannot be replayed safely. `api_usage_log` writes are the common case and are already swallowed, but a failed `register` returns `500` and the user must retry by hand. Making inserts idempotent would need a client-supplied idempotency key.

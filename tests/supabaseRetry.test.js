@@ -8,12 +8,16 @@ function jsonOk(body = []) {
   return { ok: true, status: 200, json: async () => body };
 }
 
+// Real responses, so a body can be read only once, as with `fetch`.
 function httpError(status) {
-  return {
-    ok: false,
-    status,
-    json: async () => ({ message: 'upstream failed' })
-  };
+  return new Response(JSON.stringify({ message: 'upstream failed' }), {
+    status
+  });
+}
+
+/** A proxy or host in front of PostgREST answers with a page, not JSON. */
+function pageError(status) {
+  return new Response('<html>Project paused</html>', { status });
 }
 
 function createClient(fetchImpl, overrides = {}) {
@@ -149,5 +153,39 @@ describe('SupabaseRestClient retries', () => {
     await expect(client.select('exercises')).rejects.toMatchObject({
       status: 404
     });
+  });
+
+  it('keeps the status and text of an error body that is not JSON', async () => {
+    const fetchImpl = vi.fn(async () => pageError(540));
+    const client = createClient(fetchImpl);
+
+    await expect(client.select('exercises')).rejects.toMatchObject({
+      status: 540,
+      message: expect.stringMatching(/status 540: .*Project paused/)
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries a GET on a non-JSON 503 and reports the status at the end', async () => {
+    const fetchImpl = vi.fn(async () => pageError(503));
+    const client = createClient(fetchImpl, { maxAttempts: 3 });
+
+    await expect(client.select('exercises')).rejects.toMatchObject({
+      status: 503
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it('retries an insert on a non-JSON 429', async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(pageError(429))
+      .mockResolvedValueOnce(jsonOk([{ id: 'a' }]));
+    const client = createClient(fetchImpl);
+
+    await expect(
+      client.insert('api_users', [{ email: 'a@b.c' }])
+    ).resolves.toEqual([{ id: 'a' }]);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 });

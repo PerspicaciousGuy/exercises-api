@@ -234,10 +234,17 @@ async function buildRequestError(response) {
   return error;
 }
 
+/**
+ * The parsed JSON body, or the raw text when it is not JSON. Read as text first:
+ * a body can be read only once, and a second read throws an error with no
+ * status, which `request` would take for a network failure.
+ */
 async function readErrorPayload(response) {
+  const text = await response.text();
+
   try {
-    return await response.json();
+    return JSON.parse(text);
   } catch {
-    return response.text();
+    return text;
   }
 }
