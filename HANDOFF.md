@@ -14,11 +14,22 @@ Error responses now follow RFC 9457 (`application/problem+json`) across every er
 
 Phase 6 provider-neutral billing is implemented with Lemon Squeezy as the first provider: checkout creation, signature-verified webhook ingestion, idempotent delivery handling, tier upgrades on subscription activation, and immediate downgrade to `free` on cancellation, expiry, pause, or payment failure.
 
-Lint is clean. `vitest run` has 292 tests in 42 files and all pass. `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
+Lint is clean. `vitest run` has 301 tests in 43 files and all pass (the catalog tests need the untracked `data/exercises/`, so 12 fail in a fresh clone or worktree). `npm run format:check` fails on pre-existing unformatted `agents-guidelines/**` files — see Known Issues.
 
 Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and verified: six billing columns on `api_users`, both new enums, and `billing_webhook_events` with RLS enabled and a service-role policy. The security advisor reports no new findings.
 
 ## Last Action
+
+**Database readiness check and monitor (not pushed).** `GET /health/ready` reads
+one `categories` row (answer cached 30 s, 5 s timeout) and returns a `503`
+`DATABASE_UNAVAILABLE` problem when it cannot. `/health` is unchanged and stays
+Render's health check. `.github/workflows/readiness-monitor.yml` calls the
+production route hourly with no secrets. It starts only once this is on `main`.
+It should lower the risk of an inactivity pause but cannot guarantee it; limits
+are in `docs/deployment.md`, "Health checks and monitoring". Verified locally
+against a fake database, never against hosted Supabase or Render.
+
+Earlier:
 
 **Catalog v18: 27 new exercises (409 to 436).** Nine Olympic lifts
 (`data/exercises/olympic-lifts.json`) and 18 gym staples, cardio and warm-up drills
@@ -35,7 +46,7 @@ fixtures are backed up in `exports/fixtures-backup-v17/`.
 
 The hosted Supabase project was found **paused** (`INACTIVE`) before seeding, with
 `GET /public/search` returning 500 while `/health` still answered ok. It was restored
-the same day. Nothing prevents another pause yet.
+the same day.
 
 Earlier:
 
@@ -1385,7 +1396,9 @@ Phase 7 developer experience docs.
 - The Postman collection is generated output committed to the repository. It goes stale the moment `docs/openapi.yaml` changes without a regeneration. There is no CI check that they agree.
 - `examples/` is linted by neither `eslint` (it is not excluded, so `examples/javascript/exercisedb.js` _is_ linted — but the `.py`, `.swift`, `.dart`, `.kt` files are not checked by anything) nor covered by tests.
 - The `Dockerfile` has never been built: Docker is not installed in this environment. Build it once before relying on it. The `wget`-based `HEALTHCHECK` assumes busybox, which `node:20-alpine` provides.
-- There is no readiness endpoint. `/health` is liveness only. If a container can start before Supabase is reachable, its first requests `500` (after three retries each). `GET /health/ready` running one trivial query would close this.
+- The readiness monitor does not guarantee against a Supabase inactivity pause, cannot restore a paused project, and GitHub disables it after 60 days without repository activity.
+- The Postman collection has not been regenerated for `GET /health/ready`.
+- A non-JSON Supabase error body loses its status: `readErrorPayload` in `src/supabase/restClient.js` reads the body twice, so the error is retried as a network failure.
 - The session cookie's `SameSite=Lax` makes the dashboard and API domains a deployment-time constraint, not a runtime setting. They must share a registrable domain. Recorded prominently in `docs/deployment.md`.
 - Retries are bounded at three attempts with no circuit breaker. If Supabase is down rather than flaky, every request pays three attempts plus backoff before failing, which under load turns a database outage into thread exhaustion. A circuit breaker is the next step if this ever matters.
 - `insert` still fails outright on a network error, by design — it cannot be replayed safely. `api_usage_log` writes are the common case and are already swallowed, but a failed `register` returns `500` and the user must retry by hand. Making inserts idempotent would need a client-supplied idempotency key.
