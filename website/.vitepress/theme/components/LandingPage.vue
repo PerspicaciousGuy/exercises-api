@@ -144,11 +144,11 @@ onBeforeUnmount(() => {
 });
 
 const CATEGORIES = [
-  { label: 'Strength', count: 334 },
+  { label: 'Strength', count: 356 },
   { label: 'Flexibility', count: 27 },
-  { label: 'Cardio', count: 23 },
-  { label: 'Mobility', count: 14 },
-  { label: 'Plyometrics', count: 11 }
+  { label: 'Cardio', count: 24 },
+  { label: 'Mobility', count: 17 },
+  { label: 'Plyometrics', count: 12 }
 ];
 
 /* stress runs neck, shoulder, elbow, wrist, spine, hip, knee, ankle. */
@@ -265,7 +265,7 @@ const TIERS = [
     <section class="lp__hero">
       <div class="lp__wrap">
         <p class="lp__kicker ex-type">
-          catalog v15 · 409 exercises · muscles · swaps · progressions
+          catalog v18 · 436 exercises · muscles · swaps · progressions
         </p>
         <h1 class="lp__h1">
           Every exercise,<br />
@@ -358,10 +358,10 @@ const TIERS = [
         <div class="lp__section-head lp__section-head--row">
           <div>
             <p class="lp__eyebrow ex-type">01 · the catalogue</p>
-            <h2 class="lp__h2">Pinned up, 409 of them.</h2>
+            <h2 class="lp__h2">Pinned up, 436 of them.</h2>
           </div>
           <ul class="lp__chips" aria-label="Exercises by category">
-            <li class="lp__chip lp__chip--on">All 409</li>
+            <li class="lp__chip lp__chip--on">All 436</li>
             <li v-for="c in CATEGORIES" :key="c.label" class="lp__chip">
               {{ c.label }} {{ c.count }}
             </li>

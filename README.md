@@ -5,7 +5,7 @@ Production-grade public exercise catalog API for fitness app developers.
 The catalog is complete and the API is **live in production** at
 `https://api.harshitbishnoi.dev`, with full documentation at
 [docs.harshitbishnoi.dev](https://docs.harshitbishnoi.dev). It serves a curated
-catalog of **409 exercises** (catalog v15) across all eight movement patterns, each
+catalog of **436 exercises** (catalog v18) across all eight movement patterns, each
 with human-reviewed relationships (variations, progressions, regressions) that power
 a graph-intelligence layer — equipment-aware substitutes, workout coverage analysis,
 and progression pathfinding. A typed JavaScript/TypeScript client ships in
@@ -255,7 +255,7 @@ JSON file:
 
 ```json
 {
-  "catalogVersion": 15,
+  "catalogVersion": 18,
   "exportedAt": "2026-11-12T12:00:00.000Z",
   "latestChangeAt": "2026-10-17T11:58:02.114Z",
   "muscles": [], "equipment": [], "categories": [], "exerciseFlags": [], "jointRegions": [],
@@ -522,7 +522,7 @@ data/
   exercises/            the private catalog fixtures (git-excluded)
 scripts/                validate, format, seed, export, generate-postman
 supabase/migrations/    001-018, raw SQL
-tests/                  Vitest suites (42 files, 288 tests)
+tests/                  Vitest suites (42 files, 292 tests)
 docs/                   openapi.yaml, conventions, schema, deployment
 sdk/                    @exercisedb/sdk
 dashboard/              Vue developer dashboard (static site)
@@ -539,7 +539,7 @@ endpoints, incremental sync (metadata, tombstones, cursor pagination), API-key a
 with per-key daily quotas and usage tracking, premium tier gating, and
 provider-neutral billing (Lemon Squeezy).
 
-The **catalog holds 409 exercises** (catalog v15) across all eight movement patterns,
+The **catalog holds 436 exercises** (catalog v18) across all eight movement patterns,
 each with human-reviewed, fully reciprocal relationships, a progression rule and a
 per-joint stress rating. On top of it sits a **V2 graph-intelligence layer** (all
 additive, no breaking changes): equipment-aware substitutes, stateless workout
@@ -550,4 +550,4 @@ documentation site and landing page with a live name search backed by the keyles
 `GET /public/search`; a Vue developer dashboard ([`dashboard/`](dashboard/)) for
 account, keys, usage and plan, signed in by session cookie; conditional-request
 (ETag) caching on catalog reads; and a security + load-test pass (no injection/BOLA;
-correct concurrency handling under load). 288 tests pass and lint is clean.
+correct concurrency handling under load). 292 tests pass and lint is clean.

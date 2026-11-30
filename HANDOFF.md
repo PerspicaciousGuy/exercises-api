@@ -4,7 +4,7 @@ ExerciseDB API is a production-grade public exercise catalog API for fitness app
 
 ## Current State
 
-Phase 0 is complete. Migrations `001`–`019` are in `supabase/migrations/` and the hosted Supabase project (`https://yfdxihexqcsccoxhgxgm.supabase.co`) is at catalog **v17**. The catalog holds **409 exercises, all active, across all 8 movement patterns** (verified against hosted Supabase on 2026-11-12: push 102, pull 102, squat 61, hinge 52, core 49, gait 23, rotation 14, carry 6; the fixtures are git-excluded, so re-count from the database, not a clone), with the relationship graph fully reciprocal. Every record carries `trackingType`, `optionalEquipment`, `progressionRule`, `jointStress` and `gentlerSwaps`. Phase 3 public catalog read endpoints, Phase 4 sync, and Phase 5 authentication, API keys, tier limits (free 1,000, basic 10,000, pro 100,000, enterprise 1,000,000 requests a day), usage tracking, rate limit headers and premium gating are implemented.
+Phase 0 is complete. Migrations `001`–`019` are in `supabase/migrations/` and the hosted Supabase project (`https://yfdxihexqcsccoxhgxgm.supabase.co`) is at catalog **v18**. The catalog holds **436 exercises, all active, across all 8 movement patterns** (verified against hosted Supabase on 2026-11-30: push 107, pull 106, squat 65, hinge 62, core 50, gait 25, rotation 15, carry 6; the fixtures are git-excluded, so re-count from the database, not a clone), with the relationship graph fully reciprocal. Every record carries `trackingType`, `optionalEquipment`, `progressionRule`, `jointStress` and `gentlerSwaps`. Phase 3 public catalog read endpoints, Phase 4 sync, and Phase 5 authentication, API keys, tier limits (free 1,000, basic 10,000, pro 100,000, enterprise 1,000,000 requests a day), usage tracking, rate limit headers and premium gating are implemented.
 
 The website, docs and dashboard were redesigned as "search on paper" (shared tokens in `website/.vitepress/theme/design-system.css`). The landing page has a live name search backed by the keyless, capped `GET /public/search` (`src/routes/publicSearch.js`, limiter in `src/middleware/publicSearchLimiter.js`; **`TRUST_PROXY_HOPS=1` must be set on Render** or every visitor shares one per-client limit). The dashboard uses hash URLs (`/#/register`) so it needs no static-host rewrite, keeps its last keys and usage data when switching tabs, and both sites share a `favicon.svg`.
 
@@ -20,6 +20,25 @@ Migration `012_add_billing_fields.sql` has been applied to hosted Supabase and v
 
 ## Last Action
 
+**Catalog v18: 27 new exercises (409 to 436).** Nine Olympic lifts
+(`data/exercises/olympic-lifts.json`) and 18 gym staples, cardio and warm-up drills
+(`staple-additions-v18.json`), plus 15 aliases on 14 existing records and reciprocal
+links. No new muscle or equipment slug, no rename, no existing first link moved. Four
+lists that were empty gained a first link: Dip (harder: Weighted Dip), Push Jerk
+(harder: Split Jerk), Clean and Press (harder: Clean and Jerk), Hang Clean (easier:
+Clean Pull). Box Jump to Depth Jump was left unlinked on purpose (advanced, high on
+knee and ankle). The owner reviewed `exports/catalog-v18-review.md`, then v18 was
+seeded and exported (`exports/exercise-catalog.json`, `exportedAt`
+2026-11-30T06:03:49.695Z; v17 kept as `exercise-catalog-v17.json`). Checked against
+the v17 export: same 409 ids, names and tracking types, no alias lost. The v17
+fixtures are backed up in `exports/fixtures-backup-v17/`.
+
+The hosted Supabase project was found **paused** (`INACTIVE`) before seeding, with
+`GET /public/search` returning 500 while `/health` still answered ok. It was restored
+the same day. Nothing prevents another pause yet.
+
+Earlier:
+
 **Catalog v17: progression and regression order (app request 7).** The Frevo coach
 suggests the first link as the next step, but links were sorted A-Z, so adding
 links in v12-v15 changed some first links (Pull-up started with Clapping Pull-up).
@@ -34,9 +53,8 @@ documented exceptions, 13 first links changed, posted in `docs/EXERCISES-API-SYN
 changed; the app then asked for Plank to start with Hollow Hold, which is a new link, so
 v17 added it (Plank progression, reciprocal Hollow Hold regression). v17 is the file to
 bundle (`exports/exercise-catalog.json`, `exportedAt` 2026-11-15T13:41:18.889Z; v15 and v16
-are kept beside it). 292 tests pass. The owner hands the file
-over. Not yet pushed: this repo's code and docs, so the live API still answers the
-relation endpoints A-Z until it deploys.
+are kept beside it). 292 tests pass. The app bundled v17; the code and docs were
+pushed as `536c9c8`.
 
 Earlier:
 
