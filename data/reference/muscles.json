@@ -145,5 +145,19 @@
     "region": "lower_body",
     "muscleGroup": "ankle",
     "displayOrder": 210
+  },
+  {
+    "name": "Neck",
+    "slug": "neck",
+    "region": "upper_body",
+    "muscleGroup": "pull",
+    "displayOrder": 220
+  },
+  {
+    "name": "Tibialis",
+    "slug": "tibialis",
+    "region": "lower_body",
+    "muscleGroup": "ankle",
+    "displayOrder": 230
   }
 ]

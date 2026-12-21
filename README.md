@@ -5,7 +5,7 @@ Production-grade public exercise catalog API for fitness app developers.
 The catalog is complete and the API is **live in production** at
 `https://api.harshitbishnoi.dev`, with full documentation at
 [docs.harshitbishnoi.dev](https://docs.harshitbishnoi.dev). It serves a curated
-catalog of **436 exercises** (catalog v18) across all eight movement patterns, each
+catalog of **495 exercises** (catalog v19) across all eight movement patterns, each
 with human-reviewed relationships (variations, progressions, regressions) that power
 a graph-intelligence layer — equipment-aware substitutes, workout coverage analysis,
 and progression pathfinding. A typed JavaScript/TypeScript client ships in
@@ -548,7 +548,7 @@ endpoints, incremental sync (metadata, tombstones, cursor pagination), API-key a
 with per-key daily quotas and usage tracking, premium tier gating, and
 provider-neutral billing (Lemon Squeezy).
 
-The **catalog holds 436 exercises** (catalog v18) across all eight movement patterns,
+The **catalog holds 495 exercises** (catalog v19) across all eight movement patterns,
 each with human-reviewed, fully reciprocal relationships, a progression rule and a
 per-joint stress rating. On top of it sits a **V2 graph-intelligence layer** (all
 additive, no breaking changes): equipment-aware substitutes, stateless workout

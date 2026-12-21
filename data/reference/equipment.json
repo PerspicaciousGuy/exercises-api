@@ -226,5 +226,29 @@
     "slug": "swimming-pool",
     "equipmentGroup": "facility",
     "displayOrder": 320
+  },
+  {
+    "name": "Foam Roller",
+    "slug": "foam-roller",
+    "equipmentGroup": "implement",
+    "displayOrder": 330
+  },
+  {
+    "name": "Wrist Roller",
+    "slug": "wrist-roller",
+    "equipmentGroup": "implement",
+    "displayOrder": 340
+  },
+  {
+    "name": "Arc Trainer",
+    "slug": "arc-trainer",
+    "equipmentGroup": "cardio_machine",
+    "displayOrder": 350
+  },
+  {
+    "name": "VersaClimber",
+    "slug": "versaclimber",
+    "equipmentGroup": "cardio_machine",
+    "displayOrder": 360
   }
 ]
