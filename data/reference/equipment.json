@@ -36,6 +36,12 @@
     "displayOrder": 60
   },
   {
+    "name": "Axle Bar",
+    "slug": "axle-bar",
+    "equipmentGroup": "free_weight",
+    "displayOrder": 65
+  },
+  {
     "name": "Weight Plate",
     "slug": "weight-plate",
     "equipmentGroup": "free_weight",
@@ -118,6 +124,18 @@
     "slug": "suspension-trainer",
     "equipmentGroup": "station",
     "displayOrder": 170
+  },
+  {
+    "name": "Gymnastic Rings",
+    "slug": "gymnastic-rings",
+    "equipmentGroup": "station",
+    "displayOrder": 172
+  },
+  {
+    "name": "Climbing Rope",
+    "slug": "climbing-rope",
+    "equipmentGroup": "station",
+    "displayOrder": 174
   },
   {
     "name": "Glute-Ham Developer",
@@ -250,5 +268,47 @@
     "slug": "versaclimber",
     "equipmentGroup": "cardio_machine",
     "displayOrder": 360
+  },
+  {
+    "name": "Tire",
+    "slug": "tire",
+    "equipmentGroup": "implement",
+    "displayOrder": 370
+  },
+  {
+    "name": "Yoke",
+    "slug": "yoke",
+    "equipmentGroup": "implement",
+    "displayOrder": 380
+  },
+  {
+    "name": "Atlas Stone",
+    "slug": "atlas-stone",
+    "equipmentGroup": "implement",
+    "displayOrder": 390
+  },
+  {
+    "name": "Log Bar",
+    "slug": "log-bar",
+    "equipmentGroup": "implement",
+    "displayOrder": 400
+  },
+  {
+    "name": "Sandbag",
+    "slug": "sandbag",
+    "equipmentGroup": "implement",
+    "displayOrder": 410
+  },
+  {
+    "name": "Keg",
+    "slug": "keg",
+    "equipmentGroup": "implement",
+    "displayOrder": 420
+  },
+  {
+    "name": "Sledgehammer",
+    "slug": "sledgehammer",
+    "equipmentGroup": "implement",
+    "displayOrder": 430
   }
 ]
